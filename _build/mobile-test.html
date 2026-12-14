@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Mobil test</title>
+<style>body{margin:0;background:#222;display:flex;gap:16px;padding:8px;transform-origin:0 0}
+iframe{width:390px;height:844px;border:0;background:#000;flex:none}
+body.small iframe{width:375px;height:667px}</style></head>
+<body>
+<iframe src="../index.html"></iframe><iframe src="../sohbet.html"></iframe>
+<script>
+sessionStorage.setItem('ssIntro','1');
+if (location.hash === '#small') document.body.classList.add('small');
+const fit = () => { const h = document.body.classList.contains('small') ? 683 : 860; document.body.style.transform = `scale(${Math.min(1, innerHeight / h)})`; };
+fit(); addEventListener('resize', fit);
+</script>
+</body></html>

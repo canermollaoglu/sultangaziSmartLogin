@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#040a18">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Sultangazi Smart">
+<link rel="apple-touch-icon" href="assets/sultangazi-belediyesi-amblem.png">
+<link rel="icon" href="assets/sultangazi-belediyesi-amblem.png">
+<title>Sultangazi Smart · Şehir Zekası</title>
+<meta name="description" content="Sultangazi Belediyesi'nin yerli ve milli yapay zeka destekli şehir zekası. bilgin.ai ile güçlendirilmiştir.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#040a18;
+    --navy:#0a1a3a;
+    --ink:#e9f0ff;
+    --muted:#8ea3c7;
+    --dim:#5b6f94;
+    --blue:#3b82f6;
+    --sky:#60a5fa;
+    --cyan:#7dd3fc;
+    --orange:#f07a3a;
+    --red:#e30a17;
+    --line:rgba(125,170,255,.14);
+    --glass:rgba(10,22,48,.55);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+    background:var(--bg);color:var(--ink);
+    -webkit-font-smoothing:antialiased;overflow-x:hidden;
+  }
+  a{color:inherit}
+  #scene{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0}
+  .vignette{position:fixed;inset:0;pointer-events:none;z-index:1;
+    background:radial-gradient(120% 90% at 60% 40%,transparent 40%,rgba(2,6,16,.75) 100%)}
+
+  /* ---------- intro ---------- */
+  #intro{position:fixed;inset:0;z-index:50;background:#02050d;display:flex;align-items:center;justify-content:center;
+    flex-direction:column;gap:14px;cursor:pointer;transition:opacity 1.2s ease,visibility 1.2s}
+  #intro.gone{opacity:0;visibility:hidden}
+  #intro .line{font-size:clamp(15px,2vw,19px);letter-spacing:.02em;color:var(--muted);min-height:1.5em;font-weight:300}
+  #intro .line.big{color:var(--ink);font-size:clamp(20px,3vw,30px);font-weight:500}
+  #intro .caret{display:inline-block;width:.55ch;height:1.1em;background:var(--sky);vertical-align:-.15em;margin-left:2px;animation:blink 1s steps(1) infinite}
+  #intro .skip{position:absolute;bottom:28px;font-size:12px;color:var(--dim);letter-spacing:.2em;text-transform:uppercase}
+  @keyframes blink{50%{opacity:0}}
+
+  /* ---------- top bar ---------- */
+  .topbar{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;
+    padding:18px clamp(18px,4vw,48px);transition:background .4s,backdrop-filter .4s,border-color .4s;border-bottom:1px solid transparent}
+  .topbar.solid{background:rgba(4,10,24,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+  .brand{display:flex;align-items:center;gap:14px;text-decoration:none}
+  .lockup{display:inline-flex;align-items:center;gap:10px;text-decoration:none}
+  .lockup img{height:38px;width:auto;display:block;filter:drop-shadow(0 0 14px rgba(59,130,246,.35))}
+  .lockup .wm{display:flex;flex-direction:column;line-height:1;text-align:left}
+  .lockup .wm b{font-size:15px;font-weight:700;letter-spacing:.28em;color:#fff}
+  .lockup .wm small{font-size:10px;font-weight:600;letter-spacing:.62em;color:var(--orange);margin-top:5px}
+  .bilgin{font-weight:800;letter-spacing:-.03em;color:#fff;text-decoration:none;white-space:nowrap;transition:filter .3s}
+  .bilgin:hover{filter:drop-shadow(0 0 10px rgba(96,165,250,.8))}
+  .bilgin span{color:var(--sky)}
+
+  main{position:relative;z-index:5}
+  section{position:relative;padding:0 clamp(18px,5vw,72px)}
+  .wrap{max-width:1240px;margin:0 auto}
+
+  /* ---------- hero ---------- */
+  .hero{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding-top:96px;padding-bottom:80px}
+  .hero .wrap{width:100%;display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(28px,6vw,96px);align-items:center}
+  .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:var(--sky)}
+  .eyebrow i{width:28px;height:2px;background:linear-gradient(90deg,var(--red),var(--sky));display:block}
+  h1{font-size:clamp(38px,5.6vw,76px);line-height:1.02;letter-spacing:-.035em;font-weight:800;margin:22px 0 22px}
+  h1 .glow{background:linear-gradient(92deg,#9cc8ff 0%,#3b82f6 45%,#7dd3fc 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 0 28px rgba(59,130,246,.45))}
+  .lead{font-size:clamp(16px,1.35vw,19px);line-height:1.65;color:#b6c6e3;max-width:560px;font-weight:400}
+  .whisper{margin-top:34px;display:flex;align-items:center;gap:14px;font-size:15px;color:var(--muted);max-width:560px;
+    border:1px solid var(--line);border-radius:999px;padding:12px 18px;background:rgba(8,18,40,.45);backdrop-filter:blur(8px)}
+  .whisper .dot{width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan);flex:none;animation:breathe 2.4s ease-in-out infinite}
+  .whisper .q{color:var(--ink);font-weight:500}
+  .whisper .caret{display:inline-block;width:2px;height:1em;background:var(--sky);vertical-align:-.12em;margin-left:2px;animation:blink 1s steps(1) infinite}
+  @keyframes breathe{50%{opacity:.35;transform:scale(.7)}}
+
+  .card{position:relative;border-radius:22px;padding:34px 32px 26px;text-align:center;
+    background:linear-gradient(165deg,rgba(14,30,66,.9) 0%,rgba(6,14,34,.94) 60%,rgba(4,10,26,.96) 100%);
+    border:1px solid rgba(140,180,255,.2);backdrop-filter:blur(22px) saturate(140%);-webkit-backdrop-filter:blur(22px) saturate(140%);
+    box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 90px rgba(59,130,246,.22),inset 0 1px 0 rgba(255,255,255,.08)}
+  .card::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;pointer-events:none;
+    background:conic-gradient(from var(--ang,0deg),transparent 0 70%,rgba(96,165,250,.9) 80%,rgba(240,122,58,.7) 86%,transparent 92%);
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
+    animation:spin 6s linear infinite}
+  @property --ang{syntax:"<angle>";inherits:false;initial-value:0deg}
+  @keyframes spin{to{--ang:360deg}}
+  .card .lockup{flex-direction:column;gap:14px;margin-bottom:20px}
+  .card .lockup img{height:72px;filter:drop-shadow(0 0 24px rgba(59,130,246,.5)) drop-shadow(0 0 12px rgba(240,122,58,.25));animation:float 5s ease-in-out infinite}
+  .card .lockup .wm{text-align:center;align-items:center}
+  .card .lockup .wm b{font-size:18px}
+  .card .lockup .wm small{font-size:11px}
+  @keyframes float{50%{transform:translateY(-5px)}}
+  .card h2{font-size:26px;font-weight:700;letter-spacing:-.02em;color:#fff}
+  .card .note{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:12px;font-size:12.5px;color:#9db0d2}
+  .card .note svg{width:13px;height:13px;flex:none}
+  .card .tagline{margin:6px 0 24px;font-size:14px;font-weight:500;font-style:italic;letter-spacing:.01em;color:#93c5fd}
+  .card .status{display:inline-flex;align-items:center;gap:8px;margin:10px 0 16px;font-size:12.5px;color:#86efac;padding:5px 12px;border-radius:999px;background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.25);letter-spacing:.04em}
+  .card .status i{width:7px;height:7px;border-radius:50%;background:#34d399;box-shadow:0 0 10px #34d399;animation:breathe 2s infinite}
+  .card p{font-size:14.5px;line-height:1.7;color:#d3def2;margin-bottom:24px}
+  .btn{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;
+    padding:16px 20px;border-radius:12px;border:0;cursor:pointer;text-decoration:none;
+    font:600 15px/1 Inter,system-ui,sans-serif;color:#fff;
+    background:linear-gradient(135deg,#2563eb,#1e40af);box-shadow:0 10px 30px rgba(37,99,235,.45),inset 0 1px 0 rgba(255,255,255,.2);
+    transition:transform .25s,box-shadow .25s;overflow:hidden}
+  .btn::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;
+    background:linear-gradient(100deg,transparent,rgba(255,255,255,.28),transparent);transform:skewX(-20deg);transition:left .7s}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 16px 44px rgba(59,130,246,.6),inset 0 1px 0 rgba(255,255,255,.25)}
+  .btn:hover::after{left:120%}
+  .btn:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+  .btn svg{width:18px;height:18px}
+  .card .meta{display:flex;justify-content:center;gap:18px;margin-top:18px;font-size:12.5px;color:#9db0d2}
+  .card .meta span{display:inline-flex;align-items:center;gap:6px}
+  .card .meta svg{width:13px;height:13px}
+
+  .scroll-hint{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;
+    font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--dim);text-decoration:none}
+  .scroll-hint i{width:1px;height:42px;background:linear-gradient(var(--sky),transparent);animation:drop 2.2s ease-in-out infinite;transform-origin:top}
+  @keyframes drop{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+
+  /* ---------- content sections ---------- */
+  .block{padding-top:clamp(90px,14vh,160px);padding-bottom:clamp(90px,14vh,160px)}
+  .block::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+    background:linear-gradient(90deg,rgba(4,10,24,.78) 0%,rgba(4,10,24,.45) 55%,rgba(4,10,24,.2) 100%)}
+  .final::before{background:radial-gradient(60% 60% at 50% 50%,rgba(4,10,24,.7),rgba(4,10,24,.25))}
+  h3.title,.big-mark{text-shadow:0 4px 40px rgba(2,6,16,.9)}
+  .kicker{font-size:12px;font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:var(--sky);margin-bottom:18px}
+  h3.title{font-size:clamp(32px,4.2vw,58px);line-height:1.05;letter-spacing:-.03em;font-weight:800;max-width:820px}
+  h3.title em{font-style:normal;color:var(--sky)}
+  .sub{margin-top:20px;font-size:clamp(16px,1.3vw,18px);line-height:1.7;color:#a9bad8;max-width:680px}
+
+  .pillars{margin-top:56px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .pillar{position:relative;padding:30px 28px 28px;border-radius:20px;border:1px solid var(--line);
+    background:linear-gradient(180deg,rgba(12,26,58,.72),rgba(6,14,32,.72));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    transition:transform .4s,border-color .4s}
+  .pillar:hover{transform:translateY(-6px);border-color:rgba(96,165,250,.45)}
+  .pillar .num{font-size:13px;font-weight:700;color:var(--dim);letter-spacing:.2em}
+  .pillar .ico{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;margin:18px 0 20px;
+    background:rgba(59,130,246,.12);border:1px solid rgba(96,165,250,.3);color:var(--sky)}
+  .pillar:nth-child(2) .ico{background:rgba(240,122,58,.12);border-color:rgba(240,122,58,.35);color:var(--orange)}
+  .pillar:nth-child(3) .ico{background:rgba(125,211,252,.1);border-color:rgba(125,211,252,.3);color:var(--cyan)}
+  .pillar .ico svg{width:26px;height:26px}
+  .pillar h4{font-size:22px;font-weight:700;letter-spacing:-.02em}
+  .pillar .tag{font-size:13px;color:var(--muted);margin:6px 0 18px}
+  .pillar ul{list-style:none;display:grid;gap:11px}
+  .pillar li{font-size:14px;line-height:1.55;color:#c1cfe8;padding-left:22px;position:relative}
+  .pillar li::before{content:"";position:absolute;left:0;top:.55em;width:10px;height:2px;background:var(--sky)}
+  .pillar:nth-child(2) li::before{background:var(--orange)}
+  .pillar:nth-child(3) li::before{background:var(--cyan)}
+
+  .benefits{margin-top:56px;display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+  .benefit{padding:30px 28px;background:rgba(5,12,28,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:background .3s}
+  .benefit:hover{background:rgba(12,28,62,.88)}
+  .benefit svg{width:24px;height:24px;color:var(--sky)}
+  .benefit h5{font-size:17px;font-weight:600;margin:16px 0 8px;letter-spacing:-.01em}
+  .benefit p{font-size:14px;line-height:1.6;color:var(--muted)}
+
+  .chat-demo{margin-top:48px;max-width:640px;display:grid;gap:12px}
+  .bubble{max-width:82%;padding:13px 17px;border-radius:16px;font-size:14.5px;line-height:1.55;opacity:0;transform:translateY(10px);transition:opacity .6s,transform .6s}
+  .bubble.in{opacity:1;transform:none}
+  .bubble.me{justify-self:end;background:#1d4ed8;border-bottom-right-radius:4px}
+  .bubble.ai{background:rgba(14,30,64,.85);border:1px solid var(--line);border-bottom-left-radius:4px;color:#d6e2f7;backdrop-filter:blur(8px)}
+  .bubble.ai b{color:var(--sky);font-weight:600}
+
+  .native{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(30px,6vw,90px);align-items:center}
+  .native .big-mark{font-size:clamp(64px,10vw,150px);line-height:.9}
+  .native .made{display:flex;align-items:center;gap:12px;margin-top:22px;font-size:13px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted)}
+  .native .made .bar{width:40px;height:3px;background:var(--red);border-radius:2px}
+  .facts{display:grid;gap:14px}
+  .fact{display:flex;gap:16px;align-items:flex-start;padding:20px 22px;border-radius:16px;border:1px solid var(--line);background:rgba(6,14,32,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+  .fact .n{flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-weight:700;font-size:13px;background:rgba(227,10,23,.14);color:#ff7a82;border:1px solid rgba(227,10,23,.35)}
+  .fact h6{font-size:16px;font-weight:600;margin-bottom:4px}
+  .fact p{font-size:14px;line-height:1.55;color:var(--muted)}
+
+  .final{text-align:center;min-height:80vh;display:flex;align-items:center;justify-content:center}
+  .final h3.title{margin:0 auto}
+  .final .sub{margin:20px auto 36px}
+  .final .btn{width:auto;display:inline-flex;padding:18px 34px;font-size:16px}
+
+  footer{position:relative;z-index:5;border-top:1px solid var(--line);background:rgba(3,8,20,.9);padding:28px clamp(18px,5vw,72px)}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:18px 32px;align-items:center;justify-content:space-between;font-size:13px;color:var(--muted)}
+  footer .links{display:flex;flex-wrap:wrap;gap:22px}
+  footer a{text-decoration:none}
+  footer a:hover{color:var(--ink)}
+  footer .bilgin{font-size:18px}
+
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+  .d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+
+  @media (max-width:980px){
+    .hero .wrap,.native{grid-template-columns:1fr}
+    .pillars,.benefits{grid-template-columns:1fr}
+    .card{max-width:460px;margin:0 auto;width:100%}
+    .scroll-hint{display:none}
+  }
+  /* ---------- mobile: app-like first screen ---------- */
+  @media (max-width:760px){
+    html,body{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+    .topbar{padding:calc(env(safe-area-inset-top) + 12px) 16px 12px}
+    .topbar .lockup img{height:30px}
+    .topbar .lockup .wm b{font-size:13px}
+    .topbar .lockup .wm small{font-size:9px}
+    .hero{height:100vh;height:100dvh;min-height:0;padding:calc(env(safe-area-inset-top) + 92px) 0 0;align-items:stretch;overflow:hidden}
+    .hero .lead,.hero .whisper,.scroll-hint{display:none!important}
+    .hero h1{font-size:clamp(27px,8vw,38px);line-height:1.08;margin:10px 0 0}
+    .eyebrow{font-size:10.5px;letter-spacing:.24em}
+    /* login card becomes a bottom sheet */
+    #loginCard{max-width:none;width:100%;margin:0;border-radius:26px 26px 0 0;border-bottom:0;text-align:center;
+      padding:22px 22px calc(env(safe-area-inset-bottom) + 14px);box-shadow:0 -20px 60px rgba(0,0,0,.55),0 0 60px rgba(59,130,246,.18)}
+    #loginCard::after{content:"";position:absolute;top:8px;left:50%;width:40px;height:4px;margin-left:-20px;border-radius:2px;background:rgba(255,255,255,.22)}
+    #loginCard .lockup{flex-direction:row;gap:10px;margin-bottom:10px}
+    #loginCard .lockup img{height:36px;animation:none}
+    #loginCard .lockup .wm{align-items:flex-start;text-align:left}
+    #loginCard .lockup .wm b{font-size:14px}
+    #loginCard .lockup .wm small{font-size:9.5px}
+    #loginCard h2{font-size:22px}
+    #loginCard .tagline{font-size:13px}
+    #loginCard .status{margin:8px 0 12px;font-size:11.5px}
+    #loginCard p{font-size:13.5px;line-height:1.55;margin-bottom:16px}
+    #loginCard .btn{padding:15px 18px}
+    #loginCard .meta{display:none}
+    /* V1 */
+    .hero-v1 .wrap{display:flex;flex-direction:column;justify-content:space-between;gap:0;height:100%}
+    .hero-v1 .wrap > div:first-child{padding:0 22px}
+    .block{padding-top:72px;padding-bottom:72px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .reveal,.bubble{opacity:1;transform:none}
+  }
+  /* ---------- V2 login card: Mühür / Tutulma ---------- */
+  .card-v2{width:min(460px,100%);aspect-ratio:1;margin-left:auto;padding:0;border:0;border-radius:50%;display:grid;place-items:center;text-align:center;
+    background:radial-gradient(circle at 34% 28%,#fffaf3 0%,#f6ecdd 55%,#ead9c2 100%);
+    backdrop-filter:none;-webkit-backdrop-filter:none;
+    outline:1px solid rgba(240,122,58,.45);outline-offset:10px;
+    box-shadow:0 0 0 10px rgba(255,236,214,.05),0 40px 90px rgba(0,0,0,.6),0 0 140px rgba(240,122,58,.32),inset 0 -14px 40px rgba(160,100,40,.16)}
+  .card-v2::before{inset:-28px;padding:0;border-radius:50%;border:1px dashed rgba(240,122,58,.5);background:none;-webkit-mask:none;mask:none;animation:v2rot 60s linear infinite}
+  @keyframes v2rot{to{transform:rotate(360deg)}}
+  .v2-ring{position:absolute;inset:0;width:100%;height:100%;animation:v2rot 80s linear infinite reverse}
+  .v2-ring text{font:700 8.6px Inter,system-ui,sans-serif;fill:#c2531c;letter-spacing:.5px}
+  .v2-in{position:relative;width:64%;display:flex;flex-direction:column;align-items:center}
+  .v2-mark{height:62px;width:auto;margin-bottom:14px;filter:drop-shadow(0 6px 14px rgba(11,29,69,.25))}
+  .card-v2 h2{font-size:30px;line-height:1.08;font-weight:800;letter-spacing:-.035em;color:#0b1d45;margin-bottom:22px}
+  .card-v2 h2 em{font-style:normal;color:#e0601c}
+  .v2-btn{width:auto;display:inline-flex;gap:10px;padding:14px 22px;border-radius:999px;font-size:14.5px;
+    background:#0b1d45;color:#fff;box-shadow:0 12px 28px rgba(11,29,69,.35),inset 0 1px 0 rgba(255,255,255,.12)}
+  .v2-btn:hover{background:#12296a;box-shadow:0 16px 36px rgba(11,29,69,.45)}
+  .v2-btn svg{width:16px;height:16px;transition:transform .25s}
+  .v2-btn:hover svg{transform:translateX(3px)}
+  .card-v2 .note{margin-top:14px;color:#7a6650;font-size:12px}
+  @media (max-width:980px){.card-v2{margin:0 auto}}
+  @media (max-width:760px){
+    #loginCard.card-v2{width:min(80vw,330px);max-width:none;margin:0 auto calc(env(safe-area-inset-bottom) + 30px);padding:0;border-radius:50%;
+      outline-offset:7px;box-shadow:0 0 0 7px rgba(255,236,214,.05),0 24px 60px rgba(0,0,0,.6),0 0 90px rgba(240,122,58,.3)}
+    #loginCard.card-v2::before{inset:-18px}
+    #loginCard.card-v2::after{display:none}
+    #loginCard .v2-in{width:68%}
+    #loginCard .v2-mark{height:38px;margin-bottom:8px}
+    #loginCard.card-v2 h2{font-size:21px;margin-bottom:14px}
+    #loginCard .v2-btn{padding:11px 16px;font-size:13px}
+    #loginCard.card-v2 .note{margin-top:9px;font-size:10.5px}
+  }
+  /* ---------- Sultangazi Belediyesi logosu ---------- */
+  .lockup img.sg-logo{width:auto;filter:drop-shadow(0 4px 14px rgba(0,0,0,.45))}
+  .topbar .lockup img.sg-logo{height:74px}
+  .card .lockup img.sg-logo{height:124px;filter:drop-shadow(0 6px 22px rgba(0,0,0,.5)) drop-shadow(0 0 18px rgba(59,130,246,.25))}
+  @media (max-width:760px){
+    .topbar .lockup img.sg-logo{height:52px}
+    #loginCard .lockup{justify-content:center}
+    #loginCard .lockup img.sg-logo{height:64px}
+  }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+
+<div id="intro" aria-hidden="true">
+  <div class="line" id="l1"></div>
+  <div class="line big" id="l2"></div>
+  <div class="skip">Geçmek için tıklayın</div>
+</div>
+
+<canvas id="scene" aria-hidden="true"></canvas>
+<div class="vignette"></div>
+
+<header class="topbar" id="topbar">
+  <a class="brand" href="#top" aria-label="Sultangazi Smart">
+    <span class="lockup"><img class="sg-logo" src="assets/sultangazi-belediyesi-logo-white.png" alt="Sultangazi Belediyesi"></span>
+  </a>
+</header>
+
+<main id="top">
+  <!-- HERO / LOGIN -->
+  <section class="hero hero-v1">
+    <div class="wrap">
+      <div>
+        <div class="eyebrow reveal"><i></i>Yerli ve Milli Yapay Zeka</div>
+        <h1 class="reveal d1">Sizi dinleyen,<br>şehrinizi tanıyan<br>bir zeka <span class="glow">uyanıyor.</span></h1>
+        <p class="lead reveal d2">Şehrinizi tanıyan yapay zeka, 7/24 yanınızda.</p>
+        <div class="whisper reveal d3" aria-live="polite">
+          <span class="dot"></span>
+          <span>Ona sorabilirsiniz: <span class="q" id="ask"></span><span class="caret"></span></span>
+        </div>
+      </div>
+
+      <div class="card card-v2 reveal d2" id="loginCard">
+        <svg class="v2-ring" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="v2c" d="M100,100 m-88,0 a88,88 0 1,1 176,0 a88,88 0 1,1 -176,0"/></defs><text textLength="552" lengthAdjust="spacing"><textPath href="#v2c" textLength="552" lengthAdjust="spacing">SULTANGAZİ SMART · ŞEHİR ZEKASI · SULTANGAZİ SMART · ŞEHİR ZEKASI · </textPath></text></svg>
+        <div class="v2-in">
+          <img class="v2-mark" src="assets/sultangazi-smart-mark.png" alt="Sultangazi Smart">
+          <h2>Şehrin Zekası<br><em>ile Tanışın.</em></h2>
+          <!-- TODO: href'i gerçek SultanŞehir OAuth / giriş adresiyle değiştirin -->
+          <a class="btn v2-btn" id="loginBtn" href="sohbet.html">SultanŞehir ile Giriş Yap<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <div class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>Şifre yalnızca SultanŞehir'de.</div>
+        </div>
+      </div>
+    </div>
+    <a class="scroll-hint" href="#alanlar">Keşfet<i></i></a>
+  </section>
+
+  <!-- 3 PILLARS -->
+  <section class="block" id="alanlar" data-stage="1">
+    <div class="wrap">
+      <div class="kicker reveal">Tek akıl · Üç alan</div>
+      <h3 class="title reveal d1">Vatandaş, belediye ve şehir <em>aynı zekada</em> buluşuyor.</h3>
+      <p class="sub reveal d2">Sultangazi Smart yalnızca soru yanıtlayan bir sohbet robotu değil. Vatandaşın sesini, belediyenin bilgi birikimini ve şehrin verisini tek bir yapay zeka platformunda birleştirir.</p>
+
+      <div class="pillars">
+        <article class="pillar reveal">
+          <div class="num">01</div>
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></div>
+          <h4>Vatandaş</h4>
+          <div class="tag">7/24 erişilebilir, çözüm odaklı iletişim</div>
+          <ul>
+            <li>WhatsApp, web, mobil ve çağrı merkezinden gelen talepler tek yerde</li>
+            <li>Sorulara anında, anlaşılır ve Türkçe yanıt</li>
+            <li>Talep, öneri ve şikayetler otomatik sınıflandırılır, ilgili birime gider</li>
+          </ul>
+        </article>
+        <article class="pillar reveal d1">
+          <div class="num">02</div>
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 21h18M5 21V10M19 21V10M9 21v-6M15 21v-6M2 10l10-6 10 6"/></svg></div>
+          <h4>Belediye</h4>
+          <div class="tag">Veriye dayalı, öngörülü yönetim</div>
+          <ul>
+            <li>Yönetime anlık raporlar ve karar destek analizleri</li>
+            <li>Birimler arası bilgiye erişim ve koordinasyon güçlenir</li>
+            <li>Vatandaş taleplerinden sorunlar erkenden tespit edilir</li>
+          </ul>
+        </article>
+        <article class="pillar reveal d2">
+          <div class="num">03</div>
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="10" width="5" height="11"/><rect x="10" y="4" width="5" height="17"/><rect x="17" y="13" width="4" height="8"/><path d="M12.5 1v1"/></svg></div>
+          <h4>Akıllı Şehir</h4>
+          <div class="tag">Şehrin verisini anlayan teknoloji</div>
+          <ul>
+            <li>IoT sensör ve cihaz verileriyle entegre çalışma</li>
+            <li>Trafik, çevre, enerji, atık ve altyapı verilerinin izlenmesi</li>
+            <li>Şehir verisinin yönetim kararlarına dönüşmesi</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CITIZEN BENEFITS -->
+  <section class="block" id="fayda" data-stage="2">
+    <div class="wrap">
+      <div class="kicker reveal">Vatandaş için</div>
+      <h3 class="title reveal d1">Belediye artık <em>bir mesaj</em> uzağınızda.</h3>
+      <p class="sub reveal d2">Mesai saati, sıra, telefon bekletme yok. Ne sormak istiyorsanız yazın ya da sesli konuşun; Şehir Zekası sizi anlar, yanıtlar ve gerekiyorsa talebinizi ilgili birime iletir.</p>
+
+      <div class="chat-demo" id="chatDemo">
+        <div class="bubble me">Bu akşam nöbetçi eczane hangisi?</div>
+        <div class="bubble ai"><b>Sultangazi Smart:</b> Size en yakın nöbetçi eczaneleri adres ve yol tarifiyle listeliyorum.</div>
+        <div class="bubble me">Sokağımızdaki aydınlatma iki gündür yanmıyor.</div>
+        <div class="bubble ai"><b>Sultangazi Smart:</b> Talebinizi oluşturdum ve ilgili birime ilettim. Takip numaranızla durumunu buradan sorgulayabilirsiniz.</div>
+      </div>
+
+      <div class="benefits">
+        <div class="benefit reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><h5>7/24 kesintisiz</h5><p>Gece yarısı da hafta sonu da yanıt alırsınız.</p></div>
+        <div class="benefit reveal d1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v11H8l-4 4z"/></svg><h5>Talep &amp; şikayet takibi</h5><p>İstek, öneri ve şikayetinizi oluşturun, durumunu anlık izleyin.</p></div>
+        <div class="benefit reveal d2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><h5>Sesli görüşme</h5><p>Yazmak istemezseniz konuşun; Şehir Zekası sizi dinler.</p></div>
+        <div class="benefit reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg><h5>Borç sorgulama</h5><p>Emlak vergisi, su, ÇTV gibi borçlarınızı tek mesajla öğrenin.</p></div>
+        <div class="benefit reveal d1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10.5 20.5 3.5 13.5a5 5 0 0 1 7-7l7 7a5 5 0 0 1-7 7zM7 10l7 7"/></svg><h5>Nöbetçi eczaneler</h5><p>Bugün açık olan eczaneler, konum ve iletişim bilgisiyle.</p></div>
+        <div class="benefit reveal d2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg><h5>Etkinlik &amp; duyurular</h5><p>Sultangazi'deki güncel etkinlik ve duyurulardan haberdar olun.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NATIVE & NATIONAL -->
+  <section class="block" id="yerli" data-stage="3">
+    <div class="wrap native">
+      <div>
+        <div class="kicker reveal">Yerli ve Milli</div>
+        <a class="bilgin big-mark reveal d1" href="https://bilginai.com.tr" target="_blank" rel="noopener" style="display:block">bilgin<span>.ai</span></a>
+        <div class="made reveal d2"><span class="bar"></span>Türkiye'de geliştirildi</div>
+        <p class="sub reveal d2">Sultangazi Smart'ın arkasındaki akıl <a href="https://bilginai.com.tr" target="_blank" rel="noopener" style="color:#fff;font-weight:700;text-decoration:none;border-bottom:1px solid var(--sky)">bilgin.ai</a>; Bahçeşehir Wissen Teknoloji tarafından yerli ve milli imkanlarla geliştirilen, belediyeler için tasarlanmış bütünleşik bir yapay zeka platformudur.</p>
+      </div>
+      <div class="facts">
+        <div class="fact reveal"><div class="n">01</div><div><h6>Yerli mühendislik</h6><p>Türk mühendisler tarafından, Türkiye'deki belediyelerin gerçek ihtiyaçlarına göre geliştirildi.</p></div></div>
+        <div class="fact reveal d1"><div class="n">02</div><div><h6>Türkçeyi anlar</h6><p>Vatandaşla kendi dilinde, doğal ve anlaşılır biçimde konuşur.</p></div></div>
+        <div class="fact reveal d2"><div class="n">03</div><div><h6>Teknolojik bağımsızlık</h6><p>Kritik kamu hizmetlerinde dışa bağımlılığı azaltan, yerli bir yapay zeka altyapısı.</p></div></div>
+        <div class="fact reveal d3"><div class="n">04</div><div><h6>Belediyecilik için tasarlandı</h6><p>Vatandaş iletişimi, kurum içi karar destek ve akıllı şehir yönetimi tek platformda.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="block final" data-stage="4">
+    <div class="wrap">
+      <div class="kicker reveal">Bağlantı hazır</div>
+      <h3 class="title reveal d1">Tanışmaya <em>hazır mısınız?</em></h3>
+      <p class="sub reveal d2">SultanŞehir hesabınızla giriş yapın; Sultangazi'nin şehir zekası sizi bekliyor.</p>
+      <a class="btn reveal d3" href="sohbet.html" data-login>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+        SultanŞehir ile Giriş Yap
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>© 2026 T.C. Sultangazi Belediyesi · Sultangazi Smart</div>
+    <div class="links">
+      <a href="tel:4442332">444 23 32</a>
+      <a href="https://www.sultangazi.bel.tr" target="_blank" rel="noopener">sultangazi.bel.tr</a>
+      <a href="#kvkk">KVKK Aydınlatma Metni</a>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px">Yapay zeka altyapısı <a class="bilgin" href="https://bilginai.com.tr" target="_blank" rel="noopener">bilgin<span>.ai</span></a></div>
+  </div>
+</footer>
+
+<script>
+/* ---------- UI (no three.js dependency) ---------- */
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Intro sequence
+  const intro = document.getElementById('intro');
+  const seen = sessionStorage.getItem('ssIntro');
+  const endIntro = () => { intro.classList.add('gone'); document.body.classList.add('ready'); window.dispatchEvent(new Event('intro:end')); };
+  if (seen || reduce) { intro.style.transition = 'none'; endIntro(); }
+  else {
+    sessionStorage.setItem('ssIntro', '1');
+    const type = (el, text, speed) => new Promise(res => {
+      let i = 0; el.innerHTML = '<span></span><span class="caret"></span>';
+      const s = el.firstChild;
+      const t = setInterval(() => { s.textContent = text.slice(0, ++i); if (i >= text.length) { clearInterval(t); setTimeout(() => { el.lastChild.remove(); res(); }, 350); } }, speed);
+    });
+    let done = false;
+    const finish = () => { if (!done) { done = true; endIntro(); } };
+    intro.addEventListener('click', finish);
+    (async () => {
+      await type(document.getElementById('l1'), 'Bağlantı kuruluyor…', 42);
+      await new Promise(r => setTimeout(r, 250));
+      await type(document.getElementById('l2'), 'Sultangazi için düşünen bir zeka uyanıyor.', 38);
+      setTimeout(finish, 700);
+    })();
+  }
+
+  // Rotating "ask" phrases
+  const asks = ['Bu akşam nöbetçi eczane hangisi?', 'Emlak vergisi borcum ne kadar?', 'Parktaki bank kırılmış, bildirmek istiyorum.', 'Hafta sonu hangi etkinlikler var?', 'Su faturamı nasıl öderim?', 'Talebim ne durumda?'];
+  const ask = document.getElementById('ask');
+  let ai = 0;
+  const cycle = async () => {
+    const txt = asks[ai++ % asks.length];
+    for (let i = 1; i <= txt.length; i++) { ask.textContent = txt.slice(0, i); await new Promise(r => setTimeout(r, 38)); }
+    await new Promise(r => setTimeout(r, 2200));
+    for (let i = txt.length; i >= 0; i--) { ask.textContent = txt.slice(0, i); await new Promise(r => setTimeout(r, 14)); }
+    await new Promise(r => setTimeout(r, 300));
+    cycle();
+  };
+  if (reduce) ask.textContent = asks[0]; else cycle();
+
+  // Reveal on scroll
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Chat demo bubbles appear one by one
+  const bubbles = [...document.querySelectorAll('#chatDemo .bubble')];
+  const cio = new IntersectionObserver(es => {
+    if (es.some(e => e.isIntersecting)) { bubbles.forEach((b, i) => setTimeout(() => b.classList.add('in'), reduce ? 0 : i * 900)); cio.disconnect(); }
+  }, { threshold: .4 });
+  cio.observe(document.getElementById('chatDemo'));
+
+  // Top bar background after scroll
+  const bar = document.getElementById('topbar');
+  addEventListener('scroll', () => bar.classList.toggle('solid', scrollY > 40), { passive: true });
+})();
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const mobile = innerWidth < 980;
+const canvas = document.getElementById('scene');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+const DPR = Math.min(devicePixelRatio, mobile ? 1.5 : 2);
+renderer.setPixelRatio(DPR);
+renderer.setSize(innerWidth, innerHeight);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x040a18);
+scene.fog = new THREE.FogExp2(0x040a18, 0.055);
+
+const camera = new THREE.PerspectiveCamera(45, innerWidth / innerHeight, 0.1, 100);
+camera.position.set(0, 0.6, 13);
+
+const world = new THREE.Group();
+scene.add(world);
+
+const C_BLUE = new THREE.Color(0x3b82f6), C_SKY = new THREE.Color(0x7dd3fc), C_ORANGE = new THREE.Color(0xf07a3a);
+
+/* ---------- soft glow texture ---------- */
+function glowTexture(inner = 'rgba(160,200,255,1)', outer = 'rgba(59,130,246,0)') {
+  const c = document.createElement('canvas'); c.width = c.height = 128;
+  const g = c.getContext('2d'), r = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+  r.addColorStop(0, inner); r.addColorStop(.25, 'rgba(80,140,255,.45)'); r.addColorStop(1, outer);
+  g.fillStyle = r; g.fillRect(0, 0, 128, 128);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+const GLOW = glowTexture();
+
+/* ---------- AI core: particle sphere ---------- */
+const core = new THREE.Group();
+core.position.y = 0.4;
+world.add(core);
+
+function fibSphere(n, r) {
+  const pos = new Float32Array(n * 3), rnd = new Float32Array(n);
+  const ga = Math.PI * (3 - Math.sqrt(5));
+  for (let i = 0; i < n; i++) {
+    const y = 1 - (i / (n - 1)) * 2, rad = Math.sqrt(1 - y * y), th = ga * i;
+    pos.set([Math.cos(th) * rad * r, y * r, Math.sin(th) * rad * r], i * 3);
+    rnd[i] = Math.random();
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  g.setAttribute('aRand', new THREE.BufferAttribute(rnd, 1));
+  return g;
+}
+
+const coreUniforms = {
+  uTime: { value: 0 }, uPulse: { value: 0 }, uReveal: { value: 0 }, uPR: { value: DPR },
+  uA: { value: C_BLUE }, uB: { value: C_SKY }, uC: { value: C_ORANGE }
+};
+const coreMat = new THREE.ShaderMaterial({
+  uniforms: coreUniforms, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+  vertexShader: `
+    uniform float uTime, uPulse, uReveal, uPR; attribute float aRand; varying float vN; varying float vR;
+    void main(){
+      vec3 p = position;
+      float n = sin(p.x*2.6 + uTime*0.9) * sin(p.y*3.1 + uTime*0.7) * sin(p.z*2.4 + uTime*1.1);
+      float wave = sin(length(p.xy)*4.0 - uTime*2.0) * 0.04;
+      p *= (1.0 + n*0.14*(1.0+uPulse*1.6) + wave) * mix(0.05, 1.0, uReveal);
+      vec4 mv = modelViewMatrix * vec4(p,1.0);
+      gl_Position = projectionMatrix * mv;
+      gl_PointSize = (1.6 + aRand*2.6) * (1.0 + uPulse*0.6) * uPR * (9.0 / -mv.z);
+      vN = n*0.5+0.5; vR = aRand;
+    }`,
+  fragmentShader: `
+    uniform vec3 uA, uB, uC; uniform float uPulse; varying float vN; varying float vR;
+    void main(){
+      float d = length(gl_PointCoord-0.5); if(d>0.5) discard;
+      float a = (1.0 - smoothstep(0.0, 0.5, d));
+      vec3 col = mix(uA, uB, vN);
+      if(vR>0.965) col = uC;
+      gl_FragColor = vec4(col*(0.85+uPulse*0.6), a*(0.55+vN*0.45));
+    }`
+});
+const shellOuter = new THREE.Points(fibSphere(mobile ? 2600 : 4200, 1.55), coreMat);
+const shellInner = new THREE.Points(fibSphere(mobile ? 900 : 1500, 0.9), coreMat);
+core.add(shellOuter, shellInner);
+
+const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: GLOW, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: .9 }));
+glow.scale.setScalar(3.4); core.add(glow);
+const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: GLOW, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: .25, color: 0x3b82f6 }));
+halo.scale.setScalar(9); core.add(halo);
+
+// orbit rings
+const rings = [];
+[[2.15, 0.35, 0.2, 0x60a5fa, .45], [2.5, -0.5, 0.9, 0x7dd3fc, .25], [2.85, 1.2, -0.3, 0xf07a3a, .22]].forEach(([r, rx, rz, col, op]) => {
+  const pts = new THREE.EllipseCurve(0, 0, r, r).getPoints(160).map(p => new THREE.Vector3(p.x, 0, p.y));
+  const line = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(pts),
+    new THREE.LineBasicMaterial({ color: col, transparent: true, opacity: op, blending: THREE.AdditiveBlending, depthWrite: false }));
+  const pivot = new THREE.Group(); pivot.rotation.set(rx, 0, rz); pivot.add(line);
+  // satellite
+  const sat = new THREE.Sprite(new THREE.SpriteMaterial({ map: GLOW, color: col, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+  sat.scale.setScalar(.35); pivot.add(sat);
+  core.add(pivot); rings.push({ line, sat, r, speed: .25 + Math.random() * .3, off: Math.random() * 6.28 });
+});
+
+/* ---------- City ---------- */
+const city = new THREE.Group();
+city.position.y = -3.4;
+world.add(city);
+
+const GRID = mobile ? 18 : 26, SP = 0.52;
+const buildings = [];
+for (let i = 0; i < GRID; i++) for (let j = 0; j < GRID; j++) {
+  if (i % 5 === 2 || j % 6 === 3) continue; // streets
+  const x = (i - GRID / 2) * SP, z = (j - GRID / 2) * SP;
+  const d = Math.hypot(x, z);
+  if (d > GRID * SP * 0.55) continue;
+  if (Math.random() < .12) continue;
+  const h = 0.25 + Math.random() * 0.9 + Math.max(0, 2.4 - d * 0.32) * Math.random();
+  buildings.push({ x, z, h, w: 0.32 + Math.random() * 0.1 });
+}
+const bGeo = new THREE.BoxGeometry(1, 1, 1); bGeo.translate(0, .5, 0);
+const bMat = new THREE.MeshStandardMaterial({ color: 0x0e2a5c, emissive: 0x06142e, roughness: .55, metalness: .35, transparent: true, opacity: 0 });
+const bMesh = new THREE.InstancedMesh(bGeo, bMat, buildings.length);
+const m4 = new THREE.Matrix4();
+buildings.forEach((b, k) => { m4.makeScale(b.w, b.h, b.w); m4.setPosition(b.x, 0, b.z); bMesh.setMatrixAt(k, m4); });
+city.add(bMesh);
+
+// building edges (top outlines)
+{
+  const seg = [];
+  buildings.forEach(b => {
+    const s = b.w / 2, y = b.h;
+    const c = [[-s, -s], [s, -s], [s, s], [-s, s]];
+    for (let k = 0; k < 4; k++) { const a = c[k], n = c[(k + 1) % 4]; seg.push(b.x + a[0], y, b.z + a[1], b.x + n[0], y, b.z + n[1]); }
+    c.forEach(([dx, dz]) => seg.push(b.x + dx, 0, b.z + dz, b.x + dx, y, b.z + dz));
+  });
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(seg, 3));
+  var edgeMat = new THREE.LineBasicMaterial({ color: 0x3b82f6, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false });
+  city.add(new THREE.LineSegments(g, edgeMat));
+}
+
+// lit windows
+const winUniforms = { uTime: { value: 0 }, uPR: { value: DPR }, uReveal: { value: 0 } };
+{
+  const pos = [], rnd = [];
+  buildings.forEach(b => {
+    const n = Math.floor(b.h * 9);
+    for (let k = 0; k < n; k++) {
+      const face = Math.floor(Math.random() * 4), s = b.w / 2 + 0.005, u = (Math.random() - .5) * b.w * .8, y = 0.08 + Math.random() * (b.h - .12);
+      const [dx, dz] = [[s, u], [-s, u], [u, s], [u, -s]][face];
+      pos.push(b.x + dx, y, b.z + dz); rnd.push(Math.random());
+    }
+  });
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute('aRand', new THREE.Float32BufferAttribute(rnd, 1));
+  city.add(new THREE.Points(g, new THREE.ShaderMaterial({
+    uniforms: winUniforms, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    vertexShader: `uniform float uPR,uTime; attribute float aRand; varying float vR; varying float vF;
+      void main(){ vec4 mv = modelViewMatrix*vec4(position,1.0); gl_Position = projectionMatrix*mv;
+      gl_PointSize = (1.0+aRand*1.4)*uPR*(6.0/-mv.z); vR=aRand; vF = step(0.15, fract(sin(aRand*91.7+floor(uTime*0.4+aRand*10.0))*437.5)); }`,
+    fragmentShader: `uniform float uReveal; varying float vR; varying float vF;
+      void main(){ float d=length(gl_PointCoord-0.5); if(d>0.5) discard;
+      vec3 c = vR>0.92 ? vec3(1.0,0.62,0.35) : mix(vec3(0.35,0.6,1.0), vec3(0.8,0.92,1.0), vR);
+      gl_FragColor = vec4(c, (1.0 - smoothstep(0.1, 0.5, d))*vF*uReveal*0.9); }`
+  })));
+}
+
+// ground dot grid
+{
+  const pos = [], N = mobile ? 70 : 110, s = 0.2;
+  for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) pos.push((i - N / 2) * s, 0, (j - N / 2) * s);
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  var dotMat = new THREE.PointsMaterial({ color: 0x2d5fae, size: 0.025, transparent: true, opacity: 0, depthWrite: false });
+  city.add(new THREE.Points(g, dotMat));
+}
+
+/* ---------- arcs: core <-> city ---------- */
+const arcs = [];
+{
+  const tall = [...buildings].sort((a, b) => b.h - a.h).slice(0, 60).sort(() => Math.random() - .5).slice(0, mobile ? 10 : 16);
+  const start = new THREE.Vector3(0, core.position.y - 1.2, 0);
+  tall.forEach((b, k) => {
+    const end = new THREE.Vector3(b.x, city.position.y + b.h, b.z);
+    const mid = start.clone().lerp(end, .5); mid.y += 0.6 + Math.random() * .6;
+    mid.x *= 1.35; mid.z *= 1.35;
+    const curve = new THREE.QuadraticBezierCurve3(start, mid, end);
+    const pts = curve.getPoints(60);
+    const col = k % 5 === 0 ? 0xf07a3a : 0x60a5fa;
+    const mat = new THREE.LineBasicMaterial({ color: col, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false });
+    const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), mat);
+    world.add(line);
+    const pulse = new THREE.Sprite(new THREE.SpriteMaterial({ map: GLOW, color: col, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0 }));
+    pulse.scale.setScalar(.28); world.add(pulse);
+    const node = new THREE.Sprite(new THREE.SpriteMaterial({ map: GLOW, color: col, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0 }));
+    node.scale.setScalar(.32); node.position.copy(end); world.add(node);
+    arcs.push({ curve, mat, pulse, node, speed: .18 + Math.random() * .22, off: Math.random(), up: k % 2 === 0 });
+  });
+}
+
+/* ---------- dust ---------- */
+const dust = (() => {
+  const n = mobile ? 700 : 1400, pos = new Float32Array(n * 3);
+  for (let i = 0; i < n; i++) pos.set([(Math.random() - .5) * 40, (Math.random() - .5) * 22, (Math.random() - .5) * 30 - 4], i * 3);
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  const p = new THREE.Points(g, new THREE.PointsMaterial({ color: 0x8fb8ff, size: .035, transparent: true, opacity: .55, depthWrite: false, blending: THREE.AdditiveBlending }));
+  scene.add(p); return p;
+})();
+
+/* ---------- lights ---------- */
+scene.add(new THREE.AmbientLight(0x3355aa, 0.6));
+const coreLight = new THREE.PointLight(0x5b9bff, 6, 0, 0); core.add(coreLight);
+const rim = new THREE.DirectionalLight(0x88aaff, .6); rim.position.set(-4, 6, -3); scene.add(rim);
+
+/* ---------- post ---------- */
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+const bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), mobile ? .7 : .95, .65, .12);
+composer.addPass(bloom);
+composer.addPass(new OutputPass());
+
+/* ---------- layout: place core behind the login card ---------- */
+const card = document.getElementById('loginCard');
+let coreTargetX = 0, coreTargetY = 0, mobileScale = 1.5;
+function layout() {
+  const w = innerWidth, h = innerHeight;
+  camera.aspect = w / h; camera.updateProjectionMatrix();
+  renderer.setSize(w, h); composer.setSize(w, h); bloom.setSize(w, h);
+  coreTargetY = 0;
+  if (w < 760) {
+    // place the core in the free space between the headline and the bottom sheet
+    const top = document.querySelector('.hero h1').getBoundingClientRect().bottom + scrollY;
+    const bottom = card.getBoundingClientRect().top + scrollY;
+    const halfH = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * 12.4;
+    const cy = (top + bottom) / 2;
+    coreTargetX = 0;
+    coreTargetY = -(cy / h * 2 - 1) * halfH - 0.4;
+    const gapWorld = Math.max(bottom - top, 60) / h * 2 * halfH;
+    mobileScale = THREE.MathUtils.clamp(gapWorld / 3.6, .55, 1.5);
+    return;
+  }
+  if (w < 980) { coreTargetX = 0; return; }
+  const r = card.getBoundingClientRect();
+  const ndcX = ((r.left + r.width / 2 + scrollX) / w) * 2 - 1;
+  const dist = 12.4; // approx distance from hero camera to the core
+  const halfW = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * dist * camera.aspect;
+  coreTargetX = ndcX * halfW;
+}
+addEventListener('resize', layout);
+layout();
+
+/* ---------- interaction state ---------- */
+const mouse = new THREE.Vector2(), smooth = new THREE.Vector2();
+addEventListener('pointermove', e => { mouse.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1); }, { passive: true });
+let pulseTarget = 0;
+document.querySelectorAll('.btn').forEach(b => {
+  b.addEventListener('pointerenter', () => pulseTarget = 1);
+  b.addEventListener('pointerleave', () => pulseTarget = 0);
+  b.addEventListener('focus', () => pulseTarget = 1);
+  b.addEventListener('blur', () => pulseTarget = 0);
+});
+
+let reveal = 0, started = false;
+const startReveal = () => started = true;
+if (document.body.classList.contains('ready')) startReveal(); else addEventListener('intro:end', startReveal);
+
+const lerp = THREE.MathUtils.lerp, ease = t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+const camHero = new THREE.Vector3(0, 0.6, 12.4), camCity = new THREE.Vector3(0, 5.6, 9.6);
+const lookHero = new THREE.Vector3(0, -0.2, 0), lookCity = new THREE.Vector3(0, -2.6, 0);
+const look = new THREE.Vector3(), tmp = new THREE.Vector3();
+const clock = new THREE.Clock();
+const speed = reduce ? .25 : 1;
+
+function frame() {
+  const dt = Math.min(clock.getDelta(), .05), t = clock.elapsedTime * speed;
+
+  if (started) reveal = Math.min(1, reveal + dt * (reduce ? 3 : .45));
+  const rv = ease(reveal);
+
+  // scroll progress → 0 (hero) .. 1 (city view)
+  const vh = innerHeight;
+  const sp = THREE.MathUtils.clamp(scrollY / (vh * 1.1), 0, 1);
+  const s = ease(sp);
+
+  smooth.lerp(mouse, .04);
+  const pulse = coreUniforms.uPulse.value = lerp(coreUniforms.uPulse.value, pulseTarget, .06);
+
+  // camera
+  tmp.lerpVectors(camHero, camCity, s);
+  tmp.z += (1 - rv) * 6;
+  tmp.x += smooth.x * .6; tmp.y += smooth.y * .35;
+  camera.position.copy(tmp);
+  look.lerpVectors(lookHero, lookCity, s);
+  camera.lookAt(look);
+
+  // world shift: core behind card on hero, centred while scrolling
+  world.position.x = lerp(coreTargetX, 0, s);
+  world.position.y = lerp(coreTargetY, 0, s);
+
+  // core
+  core.scale.setScalar(lerp(innerWidth < 760 ? mobileScale : (mobile ? 1.5 : 2.15), 1.0, s));
+  coreUniforms.uTime.value = t; coreUniforms.uReveal.value = rv;
+  shellOuter.rotation.y = t * .12 + smooth.x * .4; shellOuter.rotation.x = smooth.y * -.25;
+  shellInner.rotation.y = -t * .2; shellInner.rotation.z = t * .07;
+  const breath = 1 + Math.sin(t * 1.3) * .04 + pulse * .25;
+  glow.scale.setScalar(3.4 * breath * rv); halo.scale.setScalar(9 * breath * rv);
+  coreLight.intensity = (5 + pulse * 6) * rv;
+  rings.forEach((r, i) => {
+    r.line.parent.rotation.y = t * r.speed * (i % 2 ? -1 : 1);
+    const a = t * (r.speed * 2.2) + r.off;
+    r.sat.position.set(Math.cos(a) * r.r, 0, Math.sin(a) * r.r);
+    r.line.material.opacity = [.45, .25, .22][i] * rv * (1 + pulse);
+    r.sat.material.opacity = rv;
+    r.line.parent.scale.setScalar(lerp(.4, 1, rv));
+  });
+
+  // city fades in as you scroll (subtle presence on hero)
+  const cityVis = THREE.MathUtils.clamp(.18 * rv + s * .95, 0, 1);
+  bMat.opacity = cityVis; edgeMat.opacity = cityVis * .35; dotMat.opacity = cityVis * .6;
+  winUniforms.uTime.value = t; winUniforms.uReveal.value = cityVis;
+
+  arcs.forEach(a => {
+    const vis = THREE.MathUtils.clamp(.12 * rv + s, 0, 1) * (1 + pulse * .6);
+    a.mat.opacity = .38 * vis; a.node.material.opacity = .8 * vis;
+    let u = (t * a.speed + a.off) % 1; if (a.up) u = 1 - u;
+    a.curve.getPoint(u, a.pulse.position);
+    a.pulse.material.opacity = vis * Math.sin(u * Math.PI);
+  });
+
+  dust.rotation.y = t * .01; dust.position.y = Math.sin(t * .2) * .2;
+
+  composer.render();
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
