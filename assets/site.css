@@ -393,8 +393,24 @@
   /* 3B sahneli hero */
   .page[data-scene] .page-hero{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding-top:120px;padding-bottom:48px}
   .page[data-scene] .page-hero .wrap{width:100%;grid-template-columns:.86fr 1.14fr;gap:clamp(20px,3vw,48px)}
-  .page[data-scene] .page-hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(4,10,24,.82) 0%,rgba(4,10,24,.5) 38%,transparent 56%)}
+  .page[data-scene] .page-hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(10,28,70,.8) 0%,rgba(10,28,70,.45) 38%,transparent 56%)}
   .stage{height:min(680px,74vh);min-width:0}
+  /* alt sayfalar: daha aydınlık mavi zemin */
+  body.page{background:#10295f}
+  body.page::before{background:radial-gradient(55% 60% at 85% 12%,rgba(64,124,232,.5),transparent 72%),radial-gradient(42% 46% at 100% 78%,rgba(240,122,58,.22),transparent 72%),radial-gradient(50% 55% at 0% 100%,rgba(64,124,232,.36),transparent 72%)}
+  body.page .lead,body.page .steps p,body.page .benefit p{color:#d0ddf5}
+  body.page .title{text-shadow:none}
+  body.page .benefits{background:rgba(160,195,255,.2);border-color:rgba(160,195,255,.24)}
+  body.page .benefit{background:#17377a}
+  body.page .benefit:hover{background:#1e4390}
+  body.page .panel{background:rgba(12,32,78,.78);border-color:rgba(160,195,255,.26);box-shadow:0 30px 80px rgba(4,12,36,.35)}
+  body.page .bubble.ai{background:#21468f}
+  body.page .flow li{background:rgba(150,188,255,.13)}
+  body.page .panel .cap{color:#b9caea}
+  body.page .btn-line{background:rgba(12,32,78,.55);box-shadow:inset 0 0 0 1px rgba(180,208,255,.5)}
+  body.page .topbar.solid{background:rgba(9,25,64,.93)}
+  body.page footer{background:#0b1f4c;color:#c3d2ee}
+  body.page footer .wrap{color:#c3d2ee}
   .labels{position:fixed;inset:0;z-index:4;pointer-events:none;opacity:0;overflow:hidden}
   .labels span{position:absolute;left:0;top:0;padding:8px 14px;border-radius:999px;font-size:13.5px;font-weight:600;line-height:1.2;white-space:nowrap;color:#fff;background:rgba(8,20,48,.9);box-shadow:inset 0 0 0 1px rgba(255,154,94,.6),0 8px 24px rgba(0,0,0,.45)}
   .no-3d .labels{display:none}
@@ -405,7 +421,7 @@
   .split .steps h3{margin-top:4px}
   @media (max-width:980px){
     .page[data-scene] .page-hero .wrap,.split{grid-template-columns:minmax(0,1fr)}
-    .page[data-scene] .page-hero::before{background:linear-gradient(180deg,rgba(4,10,24,.7) 0%,rgba(4,10,24,.45) 45%,transparent 62%)}
+    .page[data-scene] .page-hero::before{background:linear-gradient(180deg,rgba(10,28,70,.7) 0%,rgba(10,28,70,.4) 45%,transparent 62%)}
     .stage{height:min(430px,52vh)}
   }
   @media (max-width:520px){.labels span{padding:6px 9px;font-size:11.5px}}
@@ -415,18 +431,18 @@
   .channels{list-style:none;margin-top:38px;display:grid;gap:4px}
   .channels a{display:block;padding:16px 0;border-top:1px solid var(--line);text-decoration:none;font-size:20px;font-weight:700;color:#fff}
   .channels a:hover{color:#ff9a5e}
-  .channels small{display:block;margin-bottom:5px;font-size:13.5px;font-weight:400;color:#9db0d2}
+  .channels small{display:block;margin-bottom:5px;font-size:13.5px;font-weight:400;color:#c3d2ee}
   .form{display:grid;grid-template-columns:1fr 1fr;gap:20px 16px}
   .field{display:flex;flex-direction:column;gap:8px;min-width:0}
   .field.full{grid-column:1/-1}
   .field label{font-size:14px;font-weight:600;color:#dbe6fa}
-  .field label i{font-style:normal;font-weight:400;color:#8ea3c7}
-  .field input:not([type=checkbox]),.field select,.field textarea{width:100%;padding:14px 15px;border-radius:12px;border:1px solid rgba(140,180,255,.28);background:#050d20;color:#fff;font:400 16px/1.4 Inter,system-ui,sans-serif;color-scheme:dark}
+  .field label i{font-style:normal;font-weight:400;color:#b9caea}
+  .field input:not([type=checkbox]),.field select,.field textarea{width:100%;padding:14px 15px;border-radius:12px;border:1px solid rgba(170,200,255,.42);background:#0b2150;color:#fff;font:400 16px/1.4 Inter,system-ui,sans-serif;color-scheme:dark}
   .field textarea{min-height:140px;resize:vertical}
-  .field ::placeholder{color:#7f93b8}
+  .field ::placeholder{color:#a9bbdf}
   .field :is(input,select,textarea):focus-visible{outline:2px solid #ff9a5e;outline-offset:1px;border-radius:12px}
   .field [aria-invalid="true"]{border-color:#ff7a82!important}
-  .field .err{font-size:13.5px;color:#ff9aa0}
+  .field .err{font-size:13.5px;color:#ffb3b8}
   .field .err:empty{display:none}
   .check{display:flex;gap:12px;align-items:flex-start;font-weight:400!important;line-height:1.5}
   .check input{flex:none;width:20px;height:20px;accent-color:#f07a3a}

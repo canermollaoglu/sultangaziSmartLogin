@@ -16,8 +16,17 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, small = innerWidth < 980;
   const DPR = Math.min(devicePixelRatio, small ? 1.5 : 1.75);
   renderer.setPixelRatio(DPR);
-  const BG = 0x040a18, CREAM = 0xf6ecdd, ORANGE = 0xf07a3a, BLUE = 0x3b82f6, SKY = 0x7dd3fc;
+  const BG = 0x0c2254, CREAM = 0xf6ecdd, ORANGE = 0xf07a3a, BLUE = 0x3b82f6, SKY = 0x7dd3fc;
   const scene = new THREE.Scene(); scene.background = new THREE.Color(BG);
+  // arka plan: sahnenin arkasında aydınlanan mavi geçiş (sayfa zeminiyle aynı tonlar)
+  const bgCanvas = document.createElement('canvas'); bgCanvas.width = 512; bgCanvas.height = 320;
+  const bgTex = new THREE.CanvasTexture(bgCanvas); bgTex.colorSpace = THREE.SRGBColorSpace;
+  function paintBg(x, y) {
+    const g = bgCanvas.getContext('2d'), w = 512, h = 320;
+    const base = g.createLinearGradient(0, 0, 0, h); base.addColorStop(0, '#0c2254'); base.addColorStop(1, '#10295f'); g.fillStyle = base; g.fillRect(0, 0, w, h);
+    const r = g.createRadialGradient(x * w, y * h, 0, x * w, y * h, w * .62); r.addColorStop(0, 'rgba(58,118,226,.85)'); r.addColorStop(.4, 'rgba(38,86,186,.5)'); r.addColorStop(1, 'rgba(16,41,95,0)'); g.fillStyle = r; g.fillRect(0, 0, w, h);
+    bgTex.needsUpdate = true; scene.background = bgTex;
+  }
   const camera = new THREE.PerspectiveCamera(35, 1, .1, 200);
   const V = (x, y, z) => new THREE.Vector3(x, y, z), rnd = (a, b) => a + Math.random() * (b - a);
   const clamp = THREE.MathUtils.clamp, smooth = THREE.MathUtils.smoothstep;
@@ -43,7 +52,7 @@
     const im = new Image(); im.onload = () => { g.drawImage(im, 141, 138, 230, 236); tex.needsUpdate = true; }; im.src = 'assets/sultangazi-smart-mark.png';
     const grp = new THREE.Group(), s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, alphaTest: .05, color: 0xe6e6e6 }));
     s.scale.setScalar(size); s.renderOrder = 2;
-    const gl = glow(ORANGE, size * 4.2, .7); gl.renderOrder = -1; grp.add(gl, s); return grp; // ışıma logonun arkasında kalsın
+    const gl = glow(0xffe0b0, size * 4, .5); gl.renderOrder = -1; grp.add(gl, s); return grp; // ışıma logonun arkasında kalsın
   }
   function lights() {
     scene.add(new THREE.HemisphereLight(0xbfd4ff, 0x14254d, 1.5));
@@ -61,12 +70,12 @@
     for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) { const x = (i / (N - 1) - .5) * 2 * R, z = (j / (N - 1) - .5) * 2 * R; if (x * x + z * z < R * R) p.push(x, y, z); }
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3));
     const u = { uT: { value: 0 }, uR: { value: R }, uPR: { value: DPR } };
-    const m = new THREE.Points(g, new THREE.ShaderMaterial({ uniforms: u, ...add,
+    const m = new THREE.Points(g, new THREE.ShaderMaterial({ uniforms: u, transparent: true, depthWrite: false,
       vertexShader: `uniform float uT,uR,uPR; varying float vW; varying float vF;
         void main(){ vec3 p=position; float r=length(p.xz); float w=sin(r*2.1-uT*2.2); vW=smoothstep(.55,1.,w); vF=1.-smoothstep(uR*.35,uR,r);
         p.y+=w*.13*vF; vec4 mv=modelViewMatrix*vec4(p,1.); gl_Position=projectionMatrix*mv; gl_PointSize=(1.+vW*1.5)*uPR*(22./-mv.z); }`,
       fragmentShader: `varying float vW; varying float vF;
-        void main(){ float d=length(gl_PointCoord-.5); if(d>.5) discard; vec3 c=mix(vec3(.12,.3,.75),vec3(1.,.5,.22),vW); gl_FragColor=vec4(c,(1.-smoothstep(.1,.5,d))*vF*(.55+vW*.45)); }` }));
+        void main(){ float d=length(gl_PointCoord-.5); if(d>.5) discard; vec3 c=mix(vec3(.2,.45,1.),vec3(1.,.42,.12),vW); gl_FragColor=vec4(c,(1.-smoothstep(.1,.5,d))*vF*(.55+vW*.45)); }` }));
     m.userData.u = u; return m;
   }
 
@@ -178,14 +187,14 @@
         float h(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }
         void main(){
           float shade=vN.y>.5?1.15:(abs(vN.x)>.5?.62:.9);
-          vec3 c=mix(vec3(.006,.018,.06),vec3(.022,.065,.2),clamp(vL.y/2.4,0.,1.))*shade;
+          vec3 c=mix(vec3(.008,.028,.1),vec3(.035,.11,.34),clamp(vL.y/2.4,0.,1.))*shade;
           if(vN.y<.5){ float a=abs(vN.x)>.5?vL.z+vS.z*.5:vL.x+vS.x*.5; vec2 q=vec2(a/.095,vL.y/.13), id=floor(q), f=fract(q);
             float on=step(.52,h(id+vId*57.+vN.xz*9.)); on*=.75+.25*sin(uT*.8+h(id*3.1+vId)*40.);
             float win=step(.22,f.x)*step(f.x,.78)*step(.25,f.y)*step(f.y,.75)*step(.1,vL.y)*step(vL.y,vS.y-.06);
             vec3 wc=mix(vec3(1.,.62,.3),vec3(.5,.75,1.),step(.62,h(id.yx+vId*13.))); c+=wc*win*on*1.05; }
           else { vec2 e=vS.xz*.5-abs(vL.xz); float k=1.-smoothstep(.0,.03,min(e.x,e.y)); c+=vec3(.2,.5,1.)*k*.7; }
           float r=length(vW.xz), wave=mod(uT*1.5,uFar+2.), b=smoothstep(wave-.9,wave,r)*step(r,wave); c+=vec3(1.,.42,.14)*b*(.18+.5*step(.5,vN.y));
-          c=mix(c,vec3(.0012,.003,.009),smoothstep(uFar*.55,uFar*1.08,r)); gl_FragColor=vec4(c,1.); }` }), blds.length);
+          c=mix(c,vec3(.012,.05,.2),smoothstep(uFar*.7,uFar*1.25,r)*.7); gl_FragColor=vec4(c,1.); }` }), blds.length);
     const o = new THREE.Object3D();
     blds.forEach((b, i) => { o.position.set(b[0], 0, b[1]); o.scale.set(b[2], b[3], b[4]); o.updateMatrix(); mesh.setMatrixAt(i, o.matrix); });
     mesh.frustumCulled = false; scene.add(mesh);
@@ -235,6 +244,7 @@
   function layout() {
     W = innerWidth; HH = innerHeight; const r = stage.getBoundingClientRect();
     cx = r.left + r.width / 2; cy = r.top + scrollY + r.height / 2; heroH = stage.closest('section').offsetHeight;
+    paintBg(cx / W, clamp(cy / HH, 0, 1));
     camera.aspect = W / HH; renderer.setSize(W, HH, false); composer.setSize(W, HH);
     dist = HH / 2 * S.radius / (Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * Math.min(r.width, r.height * 1.12) / 2);
   }
