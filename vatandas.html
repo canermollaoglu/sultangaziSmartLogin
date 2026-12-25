@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#040a18">
+<link rel="icon" href="assets/sultangazi-belediyesi-amblem.png">
+<link rel="apple-touch-icon" href="assets/sultangazi-belediyesi-amblem.png">
+<title data-en="Citizens · Sultangazi Smart">Vatandaş · Sultangazi Smart</title>
+<meta name="description" data-en-content="Answers around the clock, request and complaint tracking, balance enquiries and more." content="Sorularınıza 7/24 yanıt, talep ve şikayet takibi, borç sorgulama ve daha fazlası.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body class="page" data-scene="vatandas">
+<script src="assets/config.js"></script>
+<script src="assets/site.js"></script>
+
+<canvas id="scene" aria-hidden="true"></canvas>
+<div class="labels"></div>
+
+<main id="top">
+  <section class="page-hero">
+    <div class="wrap">
+      <div>
+        <h1 data-en="Your municipality is just <em>one message</em> away.">Belediye artık <em>bir mesaj</em> uzağınızda.</h1>
+        <p class="lead" data-en="No office hours, no queues, no waiting on hold. Type or talk; City Intelligence understands you, answers, and passes your request to the right department when needed.">Mesai saati, sıra, telefon bekletme yok. Yazın ya da sesli konuşun; Şehir Zekası sizi anlar, yanıtlar ve gerekiyorsa talebinizi ilgili birime iletir.</p>
+        <div class="actions">
+          <a class="btn btn-cream" href="sohbet.html" data-en="Sign in with SultanŞehir">SultanŞehir ile Giriş Yap</a>
+          <a class="btn btn-line" href="iletisim.html" data-en="Contact us">Bize ulaşın</a>
+        </div>
+      </div>
+      <div class="stage" role="img" aria-label="Konuşma baloncukları şehir zekasıyla mesajlaşıyor" data-en-aria-label="Speech bubbles exchanging messages with the city intelligence"></div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <h2 class="title reveal" data-en="Makes everyday life <em>easier.</em>">Günlük hayatınızı <em>kolaylaştırır.</em></h2>
+      <div class="benefits">
+        <div class="benefit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><h3 data-en="Always on">7/24 kesintisiz</h3><p data-en="Get an answer at midnight or at the weekend.">Gece yarısı da hafta sonu da yanıt alırsınız.</p></div>
+        <div class="benefit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/></svg><h3 data-en="Request and complaint tracking">Talep ve şikayet takibi</h3><p data-en="Submit requests, suggestions and complaints, and follow their status.">İstek, öneri ve şikayetinizi oluşturun, durumunu anlık izleyin.</p></div>
+        <div class="benefit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><h3 data-en="Voice conversations">Sesli görüşme</h3><p data-en="Prefer not to type? Just talk; City Intelligence is listening.">Yazmak istemezseniz konuşun; Şehir Zekası sizi dinler.</p></div>
+        <div class="benefit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg><h3 data-en="Balance enquiries">Borç sorgulama</h3><p data-en="Check property tax, water and environmental tax balances with one message.">Emlak vergisi, su, ÇTV gibi borçlarınızı tek mesajla öğrenin.</p></div>
+        <div class="benefit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 20.5 3.5 13.5a5 5 0 0 1 7-7l7 7a5 5 0 0 1-7 7zM7 10l7 7"/></svg><h3 data-en="On-duty pharmacies">Nöbetçi eczaneler</h3><p data-en="Pharmacies open today, with location and contact details.">Bugün açık olan eczaneler, konum ve iletişim bilgisiyle.</p></div>
+        <div class="benefit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg><h3 data-en="Events and announcements">Etkinlik ve duyurular</h3><p data-en="Keep up with the latest events and announcements in Sultangazi.">Sultangazi'deki güncel etkinlik ve duyurulardan haberdar olun.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <h2 class="title reveal" data-en="A solution in three steps">Üç adımda çözüm</h2>
+      <div class="split">
+      <ol class="steps">
+        <li><h3 data-en="Type or talk">Yazın ya da konuşun</h3><p data-en="WhatsApp, web, mobile or the call centre: use whichever is easiest for you.">WhatsApp, web, mobil ya da çağrı merkezi: size en kolay gelen kanaldan ulaşın.</p></li>
+        <li><h3 data-en="Get an answer right away">Hemen yanıt alın</h3><p data-en="Your question is understood and answered in clear, simple language.">Sorunuz anlaşılır, açık ve sade bir dille yanıtlanır.</p></li>
+        <li><h3 data-en="Follow your request">Talebinizi izleyin</h3><p data-en="Issues that need action go to the right department, and you can track progress.">Çözüm gerektiren konular ilgili birime gider, siz de durumunu takip edersiniz.</p></li>
+      </ol>
+      <div class="panel"><div class="chat-demo" id="chatDemo">
+        <div class="bubble me"><span data-en="Which pharmacy is on duty tonight?">Bu akşam nöbetçi eczane hangisi?</span></div>
+        <div class="bubble ai"><b>Sultangazi Smart:</b><span data-en=" Here are the nearest on-duty pharmacies, with addresses and directions."> Size en yakın nöbetçi eczaneleri adres ve yol tarifiyle listeliyorum.</span></div>
+        <div class="bubble me"><span data-en="The street light on our road has been out for two days.">Sokağımızdaki aydınlatma iki gündür yanmıyor.</span></div>
+        <div class="bubble ai"><b>Sultangazi Smart:</b><span data-en=" I have created your request and sent it to the right department. You can check its status here with your tracking number."> Talebinizi oluşturdum ve ilgili birime ilettim. Takip numaranızla durumunu buradan sorgulayabilirsiniz.</span></div>
+      </div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block final">
+    <div class="wrap">
+      <h2 class="title reveal" data-en="Explore the other solutions">Diğer çözümleri keşfedin</h2>
+      <div class="actions reveal d1" style="margin-top:32px">
+        <a class="btn btn-line" href="belediyecilik.html"><span data-en="Municipal Services">Belediyecilik</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-line" href="akilli-sehirler.html"><span data-en="Smart Cities">Akıllı Şehirler</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>SS.init();</script>
+<script src="assets/scenes.js"></script>
+</body>
+</html>

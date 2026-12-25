@@ -10,278 +10,12 @@
 <meta name="apple-mobile-web-app-title" content="Sultangazi Smart">
 <link rel="apple-touch-icon" href="assets/sultangazi-belediyesi-amblem.png">
 <link rel="icon" href="assets/sultangazi-belediyesi-amblem.png">
-<title>Sultangazi Smart · Şehir Zekası</title>
-<meta name="description" content="Sultangazi Belediyesi'nin yerli ve milli yapay zeka destekli şehir zekası. bilgin.ai ile güçlendirilmiştir.">
+<title data-en="Sultangazi Smart · City Intelligence">Sultangazi Smart · Şehir Zekası</title>
+<meta name="description" data-en-content="Sultangazi Municipality's home-grown, AI-powered city intelligence. Powered by bilgin.ai." content="Sultangazi Belediyesi'nin yerli ve milli yapay zeka destekli şehir zekası. bilgin.ai ile güçlendirilmiştir.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --bg:#040a18;
-    --navy:#0a1a3a;
-    --ink:#e9f0ff;
-    --muted:#8ea3c7;
-    --dim:#5b6f94;
-    --blue:#3b82f6;
-    --sky:#60a5fa;
-    --cyan:#7dd3fc;
-    --orange:#f07a3a;
-    --red:#e30a17;
-    --line:rgba(125,170,255,.14);
-    --glass:rgba(10,22,48,.55);
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{
-    font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
-    background:var(--bg);color:var(--ink);
-    -webkit-font-smoothing:antialiased;overflow-x:hidden;
-  }
-  a{color:inherit}
-  #scene{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0}
-  .vignette{position:fixed;inset:0;pointer-events:none;z-index:1;
-    background:radial-gradient(120% 90% at 60% 40%,transparent 40%,rgba(2,6,16,.75) 100%)}
-
-  /* ---------- intro ---------- */
-  #intro{position:fixed;inset:0;z-index:50;background:#02050d;display:flex;align-items:center;justify-content:center;
-    flex-direction:column;gap:14px;cursor:pointer;transition:opacity 1.2s ease,visibility 1.2s}
-  #intro.gone{opacity:0;visibility:hidden}
-  #intro .line{font-size:clamp(15px,2vw,19px);letter-spacing:.02em;color:var(--muted);min-height:1.5em;font-weight:300}
-  #intro .line.big{color:var(--ink);font-size:clamp(20px,3vw,30px);font-weight:500}
-  #intro .caret{display:inline-block;width:.55ch;height:1.1em;background:var(--sky);vertical-align:-.15em;margin-left:2px;animation:blink 1s steps(1) infinite}
-  #intro .skip{position:absolute;bottom:28px;font-size:12px;color:var(--dim);letter-spacing:.2em;text-transform:uppercase}
-  @keyframes blink{50%{opacity:0}}
-
-  /* ---------- top bar ---------- */
-  .topbar{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;
-    padding:18px clamp(18px,4vw,48px);transition:background .4s,backdrop-filter .4s,border-color .4s;border-bottom:1px solid transparent}
-  .topbar.solid{background:rgba(4,10,24,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
-  .brand{display:flex;align-items:center;gap:14px;text-decoration:none}
-  .lockup{display:inline-flex;align-items:center;gap:10px;text-decoration:none}
-  .lockup img{height:38px;width:auto;display:block;filter:drop-shadow(0 0 14px rgba(59,130,246,.35))}
-  .lockup .wm{display:flex;flex-direction:column;line-height:1;text-align:left}
-  .lockup .wm b{font-size:15px;font-weight:700;letter-spacing:.28em;color:#fff}
-  .lockup .wm small{font-size:10px;font-weight:600;letter-spacing:.62em;color:var(--orange);margin-top:5px}
-  .bilgin{font-weight:800;letter-spacing:-.03em;color:#fff;text-decoration:none;white-space:nowrap;transition:filter .3s}
-  .bilgin:hover{filter:drop-shadow(0 0 10px rgba(96,165,250,.8))}
-  .bilgin span{color:var(--sky)}
-
-  main{position:relative;z-index:5}
-  section{position:relative;padding:0 clamp(18px,5vw,72px)}
-  .wrap{max-width:1240px;margin:0 auto}
-
-  /* ---------- hero ---------- */
-  .hero{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding-top:96px;padding-bottom:80px}
-  .hero .wrap{width:100%;display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(28px,6vw,96px);align-items:center}
-  .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:var(--sky)}
-  .eyebrow i{width:28px;height:2px;background:linear-gradient(90deg,var(--red),var(--sky));display:block}
-  h1{font-size:clamp(38px,5.6vw,76px);line-height:1.02;letter-spacing:-.035em;font-weight:800;margin:22px 0 22px}
-  h1 .glow{background:linear-gradient(92deg,#9cc8ff 0%,#3b82f6 45%,#7dd3fc 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
-    filter:drop-shadow(0 0 28px rgba(59,130,246,.45))}
-  .lead{font-size:clamp(16px,1.35vw,19px);line-height:1.65;color:#b6c6e3;max-width:560px;font-weight:400}
-  .whisper{margin-top:34px;display:flex;align-items:center;gap:14px;font-size:15px;color:var(--muted);max-width:560px;
-    border:1px solid var(--line);border-radius:999px;padding:12px 18px;background:rgba(8,18,40,.45);backdrop-filter:blur(8px)}
-  .whisper .dot{width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan);flex:none;animation:breathe 2.4s ease-in-out infinite}
-  .whisper .q{color:var(--ink);font-weight:500}
-  .whisper .caret{display:inline-block;width:2px;height:1em;background:var(--sky);vertical-align:-.12em;margin-left:2px;animation:blink 1s steps(1) infinite}
-  @keyframes breathe{50%{opacity:.35;transform:scale(.7)}}
-
-  .card{position:relative;border-radius:22px;padding:34px 32px 26px;text-align:center;
-    background:linear-gradient(165deg,rgba(14,30,66,.9) 0%,rgba(6,14,34,.94) 60%,rgba(4,10,26,.96) 100%);
-    border:1px solid rgba(140,180,255,.2);backdrop-filter:blur(22px) saturate(140%);-webkit-backdrop-filter:blur(22px) saturate(140%);
-    box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 90px rgba(59,130,246,.22),inset 0 1px 0 rgba(255,255,255,.08)}
-  .card::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;pointer-events:none;
-    background:conic-gradient(from var(--ang,0deg),transparent 0 70%,rgba(96,165,250,.9) 80%,rgba(240,122,58,.7) 86%,transparent 92%);
-    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
-    animation:spin 6s linear infinite}
-  @property --ang{syntax:"<angle>";inherits:false;initial-value:0deg}
-  @keyframes spin{to{--ang:360deg}}
-  .card .lockup{flex-direction:column;gap:14px;margin-bottom:20px}
-  .card .lockup img{height:72px;filter:drop-shadow(0 0 24px rgba(59,130,246,.5)) drop-shadow(0 0 12px rgba(240,122,58,.25));animation:float 5s ease-in-out infinite}
-  .card .lockup .wm{text-align:center;align-items:center}
-  .card .lockup .wm b{font-size:18px}
-  .card .lockup .wm small{font-size:11px}
-  @keyframes float{50%{transform:translateY(-5px)}}
-  .card h2{font-size:26px;font-weight:700;letter-spacing:-.02em;color:#fff}
-  .card .note{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:12px;font-size:12.5px;color:#9db0d2}
-  .card .note svg{width:13px;height:13px;flex:none}
-  .card .tagline{margin:6px 0 24px;font-size:14px;font-weight:500;font-style:italic;letter-spacing:.01em;color:#93c5fd}
-  .card .status{display:inline-flex;align-items:center;gap:8px;margin:10px 0 16px;font-size:12.5px;color:#86efac;padding:5px 12px;border-radius:999px;background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.25);letter-spacing:.04em}
-  .card .status i{width:7px;height:7px;border-radius:50%;background:#34d399;box-shadow:0 0 10px #34d399;animation:breathe 2s infinite}
-  .card p{font-size:14.5px;line-height:1.7;color:#d3def2;margin-bottom:24px}
-  .btn{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;
-    padding:16px 20px;border-radius:12px;border:0;cursor:pointer;text-decoration:none;
-    font:600 15px/1 Inter,system-ui,sans-serif;color:#fff;
-    background:linear-gradient(135deg,#2563eb,#1e40af);box-shadow:0 10px 30px rgba(37,99,235,.45),inset 0 1px 0 rgba(255,255,255,.2);
-    transition:transform .25s,box-shadow .25s;overflow:hidden}
-  .btn::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;
-    background:linear-gradient(100deg,transparent,rgba(255,255,255,.28),transparent);transform:skewX(-20deg);transition:left .7s}
-  .btn:hover{transform:translateY(-2px);box-shadow:0 16px 44px rgba(59,130,246,.6),inset 0 1px 0 rgba(255,255,255,.25)}
-  .btn:hover::after{left:120%}
-  .btn:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
-  .btn svg{width:18px;height:18px}
-  .card .meta{display:flex;justify-content:center;gap:18px;margin-top:18px;font-size:12.5px;color:#9db0d2}
-  .card .meta span{display:inline-flex;align-items:center;gap:6px}
-  .card .meta svg{width:13px;height:13px}
-
-  .scroll-hint{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;
-    font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--dim);text-decoration:none}
-  .scroll-hint i{width:1px;height:42px;background:linear-gradient(var(--sky),transparent);animation:drop 2.2s ease-in-out infinite;transform-origin:top}
-  @keyframes drop{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
-
-  /* ---------- content sections ---------- */
-  .block{padding-top:clamp(90px,14vh,160px);padding-bottom:clamp(90px,14vh,160px)}
-  .block::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
-    background:linear-gradient(90deg,rgba(4,10,24,.78) 0%,rgba(4,10,24,.45) 55%,rgba(4,10,24,.2) 100%)}
-  .final::before{background:radial-gradient(60% 60% at 50% 50%,rgba(4,10,24,.7),rgba(4,10,24,.25))}
-  h3.title,.big-mark{text-shadow:0 4px 40px rgba(2,6,16,.9)}
-  .kicker{font-size:12px;font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:var(--sky);margin-bottom:18px}
-  h3.title{font-size:clamp(32px,4.2vw,58px);line-height:1.05;letter-spacing:-.03em;font-weight:800;max-width:820px}
-  h3.title em{font-style:normal;color:var(--sky)}
-  .sub{margin-top:20px;font-size:clamp(16px,1.3vw,18px);line-height:1.7;color:#a9bad8;max-width:680px}
-
-  .pillars{margin-top:56px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-  .pillar{position:relative;padding:30px 28px 28px;border-radius:20px;border:1px solid var(--line);
-    background:linear-gradient(180deg,rgba(12,26,58,.72),rgba(6,14,32,.72));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
-    transition:transform .4s,border-color .4s}
-  .pillar:hover{transform:translateY(-6px);border-color:rgba(96,165,250,.45)}
-  .pillar .num{font-size:13px;font-weight:700;color:var(--dim);letter-spacing:.2em}
-  .pillar .ico{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;margin:18px 0 20px;
-    background:rgba(59,130,246,.12);border:1px solid rgba(96,165,250,.3);color:var(--sky)}
-  .pillar:nth-child(2) .ico{background:rgba(240,122,58,.12);border-color:rgba(240,122,58,.35);color:var(--orange)}
-  .pillar:nth-child(3) .ico{background:rgba(125,211,252,.1);border-color:rgba(125,211,252,.3);color:var(--cyan)}
-  .pillar .ico svg{width:26px;height:26px}
-  .pillar h4{font-size:22px;font-weight:700;letter-spacing:-.02em}
-  .pillar .tag{font-size:13px;color:var(--muted);margin:6px 0 18px}
-  .pillar ul{list-style:none;display:grid;gap:11px}
-  .pillar li{font-size:14px;line-height:1.55;color:#c1cfe8;padding-left:22px;position:relative}
-  .pillar li::before{content:"";position:absolute;left:0;top:.55em;width:10px;height:2px;background:var(--sky)}
-  .pillar:nth-child(2) li::before{background:var(--orange)}
-  .pillar:nth-child(3) li::before{background:var(--cyan)}
-
-  .benefits{margin-top:56px;display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:20px;overflow:hidden}
-  .benefit{padding:30px 28px;background:rgba(5,12,28,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:background .3s}
-  .benefit:hover{background:rgba(12,28,62,.88)}
-  .benefit svg{width:24px;height:24px;color:var(--sky)}
-  .benefit h5{font-size:17px;font-weight:600;margin:16px 0 8px;letter-spacing:-.01em}
-  .benefit p{font-size:14px;line-height:1.6;color:var(--muted)}
-
-  .chat-demo{margin-top:48px;max-width:640px;display:grid;gap:12px}
-  .bubble{max-width:82%;padding:13px 17px;border-radius:16px;font-size:14.5px;line-height:1.55;opacity:0;transform:translateY(10px);transition:opacity .6s,transform .6s}
-  .bubble.in{opacity:1;transform:none}
-  .bubble.me{justify-self:end;background:#1d4ed8;border-bottom-right-radius:4px}
-  .bubble.ai{background:rgba(14,30,64,.85);border:1px solid var(--line);border-bottom-left-radius:4px;color:#d6e2f7;backdrop-filter:blur(8px)}
-  .bubble.ai b{color:var(--sky);font-weight:600}
-
-  .native{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(30px,6vw,90px);align-items:center}
-  .native .big-mark{font-size:clamp(64px,10vw,150px);line-height:.9}
-  .native .made{display:flex;align-items:center;gap:12px;margin-top:22px;font-size:13px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted)}
-  .native .made .bar{width:40px;height:3px;background:var(--red);border-radius:2px}
-  .facts{display:grid;gap:14px}
-  .fact{display:flex;gap:16px;align-items:flex-start;padding:20px 22px;border-radius:16px;border:1px solid var(--line);background:rgba(6,14,32,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-  .fact .n{flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-weight:700;font-size:13px;background:rgba(227,10,23,.14);color:#ff7a82;border:1px solid rgba(227,10,23,.35)}
-  .fact h6{font-size:16px;font-weight:600;margin-bottom:4px}
-  .fact p{font-size:14px;line-height:1.55;color:var(--muted)}
-
-  .final{text-align:center;min-height:80vh;display:flex;align-items:center;justify-content:center}
-  .final h3.title{margin:0 auto}
-  .final .sub{margin:20px auto 36px}
-  .final .btn{width:auto;display:inline-flex;padding:18px 34px;font-size:16px}
-
-  footer{position:relative;z-index:5;border-top:1px solid var(--line);background:rgba(3,8,20,.9);padding:28px clamp(18px,5vw,72px)}
-  footer .wrap{display:flex;flex-wrap:wrap;gap:18px 32px;align-items:center;justify-content:space-between;font-size:13px;color:var(--muted)}
-  footer .links{display:flex;flex-wrap:wrap;gap:22px}
-  footer a{text-decoration:none}
-  footer a:hover{color:var(--ink)}
-  footer .bilgin{font-size:18px}
-
-  .reveal{opacity:0;transform:translateY(28px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
-  .reveal.in{opacity:1;transform:none}
-  .d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
-
-  @media (max-width:980px){
-    .hero .wrap,.native{grid-template-columns:1fr}
-    .pillars,.benefits{grid-template-columns:1fr}
-    .card{max-width:460px;margin:0 auto;width:100%}
-    .scroll-hint{display:none}
-  }
-  /* ---------- mobile: app-like first screen ---------- */
-  @media (max-width:760px){
-    html,body{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
-    .topbar{padding:calc(env(safe-area-inset-top) + 12px) 16px 12px}
-    .topbar .lockup img{height:30px}
-    .topbar .lockup .wm b{font-size:13px}
-    .topbar .lockup .wm small{font-size:9px}
-    .hero{height:100vh;height:100dvh;min-height:0;padding:calc(env(safe-area-inset-top) + 92px) 0 0;align-items:stretch;overflow:hidden}
-    .hero .lead,.hero .whisper,.scroll-hint{display:none!important}
-    .hero h1{font-size:clamp(27px,8vw,38px);line-height:1.08;margin:10px 0 0}
-    .eyebrow{font-size:10.5px;letter-spacing:.24em}
-    /* login card becomes a bottom sheet */
-    #loginCard{max-width:none;width:100%;margin:0;border-radius:26px 26px 0 0;border-bottom:0;text-align:center;
-      padding:22px 22px calc(env(safe-area-inset-bottom) + 14px);box-shadow:0 -20px 60px rgba(0,0,0,.55),0 0 60px rgba(59,130,246,.18)}
-    #loginCard::after{content:"";position:absolute;top:8px;left:50%;width:40px;height:4px;margin-left:-20px;border-radius:2px;background:rgba(255,255,255,.22)}
-    #loginCard .lockup{flex-direction:row;gap:10px;margin-bottom:10px}
-    #loginCard .lockup img{height:36px;animation:none}
-    #loginCard .lockup .wm{align-items:flex-start;text-align:left}
-    #loginCard .lockup .wm b{font-size:14px}
-    #loginCard .lockup .wm small{font-size:9.5px}
-    #loginCard h2{font-size:22px}
-    #loginCard .tagline{font-size:13px}
-    #loginCard .status{margin:8px 0 12px;font-size:11.5px}
-    #loginCard p{font-size:13.5px;line-height:1.55;margin-bottom:16px}
-    #loginCard .btn{padding:15px 18px}
-    #loginCard .meta{display:none}
-    /* V1 */
-    .hero-v1 .wrap{display:flex;flex-direction:column;justify-content:space-between;gap:0;height:100%}
-    .hero-v1 .wrap > div:first-child{padding:0 22px}
-    .block{padding-top:72px;padding-bottom:72px}
-  }
-  @media (prefers-reduced-motion:reduce){
-    *,*::before,*::after{animation:none!important;transition:none!important}
-    .reveal,.bubble{opacity:1;transform:none}
-  }
-  /* ---------- V2 login card: Mühür / Tutulma ---------- */
-  .card-v2{width:min(460px,100%);aspect-ratio:1;margin-left:auto;padding:0;border:0;border-radius:50%;display:grid;place-items:center;text-align:center;
-    background:radial-gradient(circle at 34% 28%,#fffaf3 0%,#f6ecdd 55%,#ead9c2 100%);
-    backdrop-filter:none;-webkit-backdrop-filter:none;
-    outline:1px solid rgba(240,122,58,.45);outline-offset:10px;
-    box-shadow:0 0 0 10px rgba(255,236,214,.05),0 40px 90px rgba(0,0,0,.6),0 0 140px rgba(240,122,58,.32),inset 0 -14px 40px rgba(160,100,40,.16)}
-  .card-v2::before{inset:-28px;padding:0;border-radius:50%;border:1px dashed rgba(240,122,58,.5);background:none;-webkit-mask:none;mask:none;animation:v2rot 60s linear infinite}
-  @keyframes v2rot{to{transform:rotate(360deg)}}
-  .v2-ring{position:absolute;inset:0;width:100%;height:100%;animation:v2rot 80s linear infinite reverse}
-  .v2-ring text{font:700 8.6px Inter,system-ui,sans-serif;fill:#c2531c;letter-spacing:.5px}
-  .v2-in{position:relative;width:64%;display:flex;flex-direction:column;align-items:center}
-  .v2-mark{height:62px;width:auto;margin-bottom:14px;filter:drop-shadow(0 6px 14px rgba(11,29,69,.25))}
-  .card-v2 h2{font-size:30px;line-height:1.08;font-weight:800;letter-spacing:-.035em;color:#0b1d45;margin-bottom:22px}
-  .card-v2 h2 em{font-style:normal;color:#e0601c}
-  .v2-btn{width:auto;display:inline-flex;gap:10px;padding:14px 22px;border-radius:999px;font-size:14.5px;
-    background:#0b1d45;color:#fff;box-shadow:0 12px 28px rgba(11,29,69,.35),inset 0 1px 0 rgba(255,255,255,.12)}
-  .v2-btn:hover{background:#12296a;box-shadow:0 16px 36px rgba(11,29,69,.45)}
-  .v2-btn svg{width:16px;height:16px;transition:transform .25s}
-  .v2-btn:hover svg{transform:translateX(3px)}
-  .card-v2 .note{margin-top:14px;color:#7a6650;font-size:12px}
-  @media (max-width:980px){.card-v2{margin:0 auto}}
-  @media (max-width:760px){
-    #loginCard.card-v2{width:min(80vw,330px);max-width:none;margin:0 auto calc(env(safe-area-inset-bottom) + 30px);padding:0;border-radius:50%;
-      outline-offset:7px;box-shadow:0 0 0 7px rgba(255,236,214,.05),0 24px 60px rgba(0,0,0,.6),0 0 90px rgba(240,122,58,.3)}
-    #loginCard.card-v2::before{inset:-18px}
-    #loginCard.card-v2::after{display:none}
-    #loginCard .v2-in{width:68%}
-    #loginCard .v2-mark{height:38px;margin-bottom:8px}
-    #loginCard.card-v2 h2{font-size:21px;margin-bottom:14px}
-    #loginCard .v2-btn{padding:11px 16px;font-size:13px}
-    #loginCard.card-v2 .note{margin-top:9px;font-size:10.5px}
-  }
-  /* ---------- Sultangazi Belediyesi logosu ---------- */
-  .lockup img.sg-logo{width:auto;filter:drop-shadow(0 4px 14px rgba(0,0,0,.45))}
-  .topbar .lockup img.sg-logo{height:74px}
-  .card .lockup img.sg-logo{height:124px;filter:drop-shadow(0 6px 22px rgba(0,0,0,.5)) drop-shadow(0 0 18px rgba(59,130,246,.25))}
-  @media (max-width:760px){
-    .topbar .lockup img.sg-logo{height:52px}
-    #loginCard .lockup{justify-content:center}
-    #loginCard .lockup img.sg-logo{height:64px}
-  }
-</style>
+<link rel="stylesheet" href="assets/site.css">
 <script type="importmap">
 { "imports": {
   "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
@@ -290,116 +24,102 @@
 </script>
 </head>
 <body>
+<script src="assets/config.js"></script>
+<script src="assets/site.js"></script>
 
 <div id="intro" aria-hidden="true">
   <div class="line" id="l1"></div>
   <div class="line big" id="l2"></div>
-  <div class="skip">Geçmek için tıklayın</div>
+  <div class="skip" data-en="Click to skip">Geçmek için tıklayın</div>
 </div>
 
 <canvas id="scene" aria-hidden="true"></canvas>
 <div class="vignette"></div>
 
-<header class="topbar" id="topbar">
-  <a class="brand" href="#top" aria-label="Sultangazi Smart">
-    <span class="lockup"><img class="sg-logo" src="assets/sultangazi-belediyesi-logo-white.png" alt="Sultangazi Belediyesi"></span>
-  </a>
-</header>
 
 <main id="top">
   <!-- HERO / LOGIN -->
   <section class="hero hero-v1">
     <div class="wrap">
       <div>
-        <div class="eyebrow reveal"><i></i>Yerli ve Milli Yapay Zeka</div>
-        <h1 class="reveal d1">Sizi dinleyen,<br>şehrinizi tanıyan<br>bir zeka <span class="glow">uyanıyor.</span></h1>
-        <p class="lead reveal d2">Şehrinizi tanıyan yapay zeka, 7/24 yanınızda.</p>
+        <div class="eyebrow reveal"><i></i><span data-en="AI Platform Built in Türkiye">Yerli ve Milli Yapay Zeka Platformu</span></div>
+        <h1 class="reveal d1" data-en="Sultangazi Smart:<br>Ask, it <span class='glow'>knows.</span><br>Say it, it's <span class='glow'>solved.</span>">Sultangazi Smart:<br>Sorun, <span class="glow">bilsin.</span><br>Söyleyin, <span class="glow">çözsün.</span></h1>
+        <p class="lead reveal d2" data-en="An AI that knows your city, by your side 24/7.">Şehrinizi tanıyan yapay zeka, 7/24 yanınızda.</p>
         <div class="whisper reveal d3" aria-live="polite">
           <span class="dot"></span>
-          <span>Ona sorabilirsiniz: <span class="q" id="ask"></span><span class="caret"></span></span>
+          <span><span data-en="You can ask:">Ona sorabilirsiniz:</span> <span class="q" id="ask"></span><span class="caret"></span></span>
         </div>
       </div>
 
       <div class="card card-v2 reveal d2" id="loginCard">
-        <svg class="v2-ring" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="v2c" d="M100,100 m-88,0 a88,88 0 1,1 176,0 a88,88 0 1,1 -176,0"/></defs><text textLength="552" lengthAdjust="spacing"><textPath href="#v2c" textLength="552" lengthAdjust="spacing">SULTANGAZİ SMART · ŞEHİR ZEKASI · SULTANGAZİ SMART · ŞEHİR ZEKASI · </textPath></text></svg>
+        <svg class="v2-ring" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="v2c" d="M100,100 m-88,0 a88,88 0 1,1 176,0 a88,88 0 1,1 -176,0"/></defs><text textLength="552" lengthAdjust="spacing"><textPath href="#v2c" data-en="SULTANGAZI SMART · CITY INTELLIGENCE · SULTANGAZI SMART · CITY INTELLIGENCE · " textLength="552" lengthAdjust="spacing">SULTANGAZİ SMART · ŞEHİR ZEKASI · SULTANGAZİ SMART · ŞEHİR ZEKASI · </textPath></text></svg>
         <div class="v2-in">
           <img class="v2-mark" src="assets/sultangazi-smart-mark.png" alt="Sultangazi Smart">
-          <h2>Şehrin Zekası<br><em>ile Tanışın.</em></h2>
+          <h2 data-en="Meet Your<br><em>City Intelligence.</em>">Şehrin Zekası<br><em>ile Tanışın.</em></h2>
           <!-- TODO: href'i gerçek SultanŞehir OAuth / giriş adresiyle değiştirin -->
-          <a class="btn v2-btn" id="loginBtn" href="sohbet.html">SultanŞehir ile Giriş Yap<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-          <div class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>Şifre yalnızca SultanŞehir'de.</div>
+          <a class="btn v2-btn" id="loginBtn" href="sohbet.html"><span data-en="Sign in with SultanŞehir">SultanŞehir ile Giriş Yap</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <div class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg><span data-en="Your password stays with SultanŞehir.">Şifre yalnızca SultanŞehir'de.</span></div>
         </div>
       </div>
     </div>
-    <a class="scroll-hint" href="#alanlar">Keşfet<i></i></a>
+    <a class="scroll-hint" href="#tanitim"><span data-en="Explore">Keşfet</span><i></i></a>
   </section>
 
-  <!-- 3 PILLARS -->
+  <!-- TANITIM VİDEOSU (bağlantı: assets/config.js) -->
+  <section class="block" id="tanitim">
+    <div class="wrap">
+      <div class="video-head">
+        <h2 class="title reveal" data-en="Sultangazi Smart, <em>in its own words.</em>">Sultangazi Smart'ı <em>yakından tanıyın.</em></h2>
+        <p class="sub reveal d1" data-en="See what the project brings to citizens, the municipality and the city.">Projenin vatandaşa, belediyeye ve şehre neler kattığını izleyin.</p>
+      </div>
+      <div class="video reveal d1" id="video"></div>
+    </div>
+  </section>
+
+  <!-- ÇÖZÜMLER -->
   <section class="block" id="alanlar" data-stage="1">
     <div class="wrap">
-      <div class="kicker reveal">Tek akıl · Üç alan</div>
-      <h3 class="title reveal d1">Vatandaş, belediye ve şehir <em>aynı zekada</em> buluşuyor.</h3>
-      <p class="sub reveal d2">Sultangazi Smart yalnızca soru yanıtlayan bir sohbet robotu değil. Vatandaşın sesini, belediyenin bilgi birikimini ve şehrin verisini tek bir yapay zeka platformunda birleştirir.</p>
+      <div class="kicker reveal" data-en="One mind · Three areas">Tek akıl · Üç alan</div>
+      <h2 class="title reveal d1" data-en="Citizens, municipality and city meet in <em>the same intelligence.</em>">Vatandaş, belediye ve şehir <em>aynı zekada</em> buluşuyor.</h2>
+      <p class="sub reveal d2" data-en="Sultangazi Smart is more than a chatbot that answers questions. It brings the voice of citizens, the knowledge of the municipality and the data of the city together on a single AI platform.">Sultangazi Smart yalnızca soru yanıtlayan bir sohbet robotu değil. Vatandaşın sesini, belediyenin bilgi birikimini ve şehrin verisini tek bir yapay zeka platformunda birleştirir.</p>
 
       <div class="pillars">
         <article class="pillar reveal">
           <div class="num">01</div>
           <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></div>
-          <h4>Vatandaş</h4>
-          <div class="tag">7/24 erişilebilir, çözüm odaklı iletişim</div>
+          <h3 data-en="Citizens">Vatandaş</h3>
+          <div class="tag" data-en="Solution-focused communication, 24/7">7/24 erişilebilir, çözüm odaklı iletişim</div>
           <ul>
-            <li>WhatsApp, web, mobil ve çağrı merkezinden gelen talepler tek yerde</li>
-            <li>Sorulara anında, anlaşılır ve Türkçe yanıt</li>
-            <li>Talep, öneri ve şikayetler otomatik sınıflandırılır, ilgili birime gider</li>
+            <li data-en="Requests from WhatsApp, web, mobile and the call centre in one place">WhatsApp, web, mobil ve çağrı merkezinden gelen talepler tek yerde</li>
+            <li data-en="Instant, clear answers to questions">Sorulara anında, anlaşılır ve Türkçe yanıt</li>
+            <li data-en="Requests, suggestions and complaints are sorted automatically and sent to the right department">Talep, öneri ve şikayetler otomatik sınıflandırılır, ilgili birime gider</li>
           </ul>
+          <a class="more" href="vatandas.html"><span data-en="See the solution">Çözümü inceleyin</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </article>
         <article class="pillar reveal d1">
           <div class="num">02</div>
           <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 21h18M5 21V10M19 21V10M9 21v-6M15 21v-6M2 10l10-6 10 6"/></svg></div>
-          <h4>Belediye</h4>
-          <div class="tag">Veriye dayalı, öngörülü yönetim</div>
+          <h3 data-en="Municipal Services">Belediyecilik</h3>
+          <div class="tag" data-en="Data-driven, forward-looking management">Veriye dayalı, öngörülü yönetim</div>
           <ul>
-            <li>Yönetime anlık raporlar ve karar destek analizleri</li>
-            <li>Birimler arası bilgiye erişim ve koordinasyon güçlenir</li>
-            <li>Vatandaş taleplerinden sorunlar erkenden tespit edilir</li>
+            <li data-en="Live reports and decision-support analysis for management">Yönetime anlık raporlar ve karar destek analizleri</li>
+            <li data-en="Easier access to information and coordination between departments">Birimler arası bilgiye erişim ve koordinasyon güçlenir</li>
+            <li data-en="Problems spotted early from citizen requests">Vatandaş taleplerinden sorunlar erkenden tespit edilir</li>
           </ul>
+          <a class="more" href="belediyecilik.html"><span data-en="See the solution">Çözümü inceleyin</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </article>
         <article class="pillar reveal d2">
           <div class="num">03</div>
           <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="10" width="5" height="11"/><rect x="10" y="4" width="5" height="17"/><rect x="17" y="13" width="4" height="8"/><path d="M12.5 1v1"/></svg></div>
-          <h4>Akıllı Şehir</h4>
-          <div class="tag">Şehrin verisini anlayan teknoloji</div>
+          <h3 data-en="Smart Cities">Akıllı Şehirler</h3>
+          <div class="tag" data-en="Technology that understands city data">Şehrin verisini anlayan teknoloji</div>
           <ul>
-            <li>IoT sensör ve cihaz verileriyle entegre çalışma</li>
-            <li>Trafik, çevre, enerji, atık ve altyapı verilerinin izlenmesi</li>
-            <li>Şehir verisinin yönetim kararlarına dönüşmesi</li>
+            <li data-en="Works with data from IoT sensors and devices">IoT sensör ve cihaz verileriyle entegre çalışma</li>
+            <li data-en="Monitoring of traffic, environment, energy, waste and infrastructure data">Trafik, çevre, enerji, atık ve altyapı verilerinin izlenmesi</li>
+            <li data-en="City data turned into management decisions">Şehir verisinin yönetim kararlarına dönüşmesi</li>
           </ul>
+          <a class="more" href="akilli-sehirler.html"><span data-en="See the solution">Çözümü inceleyin</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- CITIZEN BENEFITS -->
-  <section class="block" id="fayda" data-stage="2">
-    <div class="wrap">
-      <div class="kicker reveal">Vatandaş için</div>
-      <h3 class="title reveal d1">Belediye artık <em>bir mesaj</em> uzağınızda.</h3>
-      <p class="sub reveal d2">Mesai saati, sıra, telefon bekletme yok. Ne sormak istiyorsanız yazın ya da sesli konuşun; Şehir Zekası sizi anlar, yanıtlar ve gerekiyorsa talebinizi ilgili birime iletir.</p>
-
-      <div class="chat-demo" id="chatDemo">
-        <div class="bubble me">Bu akşam nöbetçi eczane hangisi?</div>
-        <div class="bubble ai"><b>Sultangazi Smart:</b> Size en yakın nöbetçi eczaneleri adres ve yol tarifiyle listeliyorum.</div>
-        <div class="bubble me">Sokağımızdaki aydınlatma iki gündür yanmıyor.</div>
-        <div class="bubble ai"><b>Sultangazi Smart:</b> Talebinizi oluşturdum ve ilgili birime ilettim. Takip numaranızla durumunu buradan sorgulayabilirsiniz.</div>
-      </div>
-
-      <div class="benefits">
-        <div class="benefit reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><h5>7/24 kesintisiz</h5><p>Gece yarısı da hafta sonu da yanıt alırsınız.</p></div>
-        <div class="benefit reveal d1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v11H8l-4 4z"/></svg><h5>Talep &amp; şikayet takibi</h5><p>İstek, öneri ve şikayetinizi oluşturun, durumunu anlık izleyin.</p></div>
-        <div class="benefit reveal d2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><h5>Sesli görüşme</h5><p>Yazmak istemezseniz konuşun; Şehir Zekası sizi dinler.</p></div>
-        <div class="benefit reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg><h5>Borç sorgulama</h5><p>Emlak vergisi, su, ÇTV gibi borçlarınızı tek mesajla öğrenin.</p></div>
-        <div class="benefit reveal d1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10.5 20.5 3.5 13.5a5 5 0 0 1 7-7l7 7a5 5 0 0 1-7 7zM7 10l7 7"/></svg><h5>Nöbetçi eczaneler</h5><p>Bugün açık olan eczaneler, konum ve iletişim bilgisiyle.</p></div>
-        <div class="benefit reveal d2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg><h5>Etkinlik &amp; duyurular</h5><p>Sultangazi'deki güncel etkinlik ve duyurulardan haberdar olun.</p></div>
       </div>
     </div>
   </section>
@@ -408,16 +128,16 @@
   <section class="block" id="yerli" data-stage="3">
     <div class="wrap native">
       <div>
-        <div class="kicker reveal">Yerli ve Milli</div>
+        <div class="kicker reveal" data-en="Built in Türkiye">Yerli ve Milli</div>
         <a class="bilgin big-mark reveal d1" href="https://bilginai.com.tr" target="_blank" rel="noopener" style="display:block">bilgin<span>.ai</span></a>
-        <div class="made reveal d2"><span class="bar"></span>Türkiye'de geliştirildi</div>
-        <p class="sub reveal d2">Sultangazi Smart'ın arkasındaki akıl <a href="https://bilginai.com.tr" target="_blank" rel="noopener" style="color:#fff;font-weight:700;text-decoration:none;border-bottom:1px solid var(--sky)">bilgin.ai</a>; Bahçeşehir Wissen Teknoloji tarafından yerli ve milli imkanlarla geliştirilen, belediyeler için tasarlanmış bütünleşik bir yapay zeka platformudur.</p>
+        <div class="made reveal d2"><span class="bar"></span><span data-en="Developed in Türkiye">Türkiye'de geliştirildi</span></div>
+        <p class="sub reveal d2" data-en="The mind behind Sultangazi Smart is <a href='https://bilginai.com.tr' target='_blank' rel='noopener' style='color:#fff;font-weight:700;text-decoration:none;border-bottom:1px solid var(--sky)'>bilgin.ai</a>, an integrated AI platform designed for municipalities and developed in Türkiye by Bahçeşehir Wissen Teknoloji.">Sultangazi Smart'ın arkasındaki akıl <a href="https://bilginai.com.tr" target="_blank" rel="noopener" style="color:#fff;font-weight:700;text-decoration:none;border-bottom:1px solid var(--sky)">bilgin.ai</a>; Bahçeşehir Wissen Teknoloji tarafından yerli ve milli imkanlarla geliştirilen, belediyeler için tasarlanmış bütünleşik bir yapay zeka platformudur.</p>
       </div>
       <div class="facts">
-        <div class="fact reveal"><div class="n">01</div><div><h6>Yerli mühendislik</h6><p>Türk mühendisler tarafından, Türkiye'deki belediyelerin gerçek ihtiyaçlarına göre geliştirildi.</p></div></div>
-        <div class="fact reveal d1"><div class="n">02</div><div><h6>Türkçeyi anlar</h6><p>Vatandaşla kendi dilinde, doğal ve anlaşılır biçimde konuşur.</p></div></div>
-        <div class="fact reveal d2"><div class="n">03</div><div><h6>Teknolojik bağımsızlık</h6><p>Kritik kamu hizmetlerinde dışa bağımlılığı azaltan, yerli bir yapay zeka altyapısı.</p></div></div>
-        <div class="fact reveal d3"><div class="n">04</div><div><h6>Belediyecilik için tasarlandı</h6><p>Vatandaş iletişimi, kurum içi karar destek ve akıllı şehir yönetimi tek platformda.</p></div></div>
+        <div class="fact reveal"><div class="n">01</div><div><h3 data-en="Local engineering">Yerli mühendislik</h3><p data-en="Developed by Turkish engineers around the real needs of municipalities in Türkiye.">Türk mühendisler tarafından, Türkiye'deki belediyelerin gerçek ihtiyaçlarına göre geliştirildi.</p></div></div>
+        <div class="fact reveal d1"><div class="n">02</div><div><h3 data-en="Understands Turkish">Türkçeyi anlar</h3><p data-en="Talks with citizens in their own language, naturally and clearly.">Vatandaşla kendi dilinde, doğal ve anlaşılır biçimde konuşur.</p></div></div>
+        <div class="fact reveal d2"><div class="n">03</div><div><h3 data-en="Technological independence">Teknolojik bağımsızlık</h3><p data-en="A home-grown AI infrastructure that reduces foreign dependency in critical public services.">Kritik kamu hizmetlerinde dışa bağımlılığı azaltan, yerli bir yapay zeka altyapısı.</p></div></div>
+        <div class="fact reveal d3"><div class="n">04</div><div><h3 data-en="Designed for municipalities">Belediyecilik için tasarlandı</h3><p data-en="Citizen communication, internal decision support and smart city management on one platform.">Vatandaş iletişimi, kurum içi karar destek ve akıllı şehir yönetimi tek platformda.</p></div></div>
       </div>
     </div>
   </section>
@@ -425,33 +145,23 @@
   <!-- FINAL CTA -->
   <section class="block final" data-stage="4">
     <div class="wrap">
-      <div class="kicker reveal">Bağlantı hazır</div>
-      <h3 class="title reveal d1">Tanışmaya <em>hazır mısınız?</em></h3>
-      <p class="sub reveal d2">SultanŞehir hesabınızla giriş yapın; Sultangazi'nin şehir zekası sizi bekliyor.</p>
-      <a class="btn reveal d3" href="sohbet.html" data-login>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
-        SultanŞehir ile Giriş Yap
-      </a>
+      <div class="kicker reveal" data-en="Connection ready">Bağlantı hazır</div>
+      <h2 class="title reveal d1" data-en="Ready to <em>meet?</em>">Tanışmaya <em>hazır mısınız?</em></h2>
+      <p class="sub reveal d2" data-en="Sign in with your SultanŞehir account; Sultangazi's city intelligence is waiting for you.">SultanŞehir hesabınızla giriş yapın; Sultangazi'nin şehir zekası sizi bekliyor.</p>
+      <div class="actions reveal d3">
+        <a class="btn btn-cream" href="sohbet.html" data-login data-en="Sign in with SultanŞehir">SultanŞehir ile Giriş Yap</a>
+        <a class="btn btn-line" href="iletisim.html" data-en="Contact us">Bize ulaşın</a>
+      </div>
     </div>
   </section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <div>© 2026 T.C. Sultangazi Belediyesi · Sultangazi Smart</div>
-    <div class="links">
-      <a href="tel:4442332">444 23 32</a>
-      <a href="https://www.sultangazi.bel.tr" target="_blank" rel="noopener">sultangazi.bel.tr</a>
-      <a href="#kvkk">KVKK Aydınlatma Metni</a>
-    </div>
-    <div style="display:flex;align-items:center;gap:8px">Yapay zeka altyapısı <a class="bilgin" href="https://bilginai.com.tr" target="_blank" rel="noopener">bilgin<span>.ai</span></a></div>
-  </div>
-</footer>
+<script>SS.init();</script>
 
 <script>
 /* ---------- UI (no three.js dependency) ---------- */
 (() => {
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const { reduce, t } = SS;
 
   // Intro sequence
   const intro = document.getElementById('intro');
@@ -469,41 +179,27 @@
     const finish = () => { if (!done) { done = true; endIntro(); } };
     intro.addEventListener('click', finish);
     (async () => {
-      await type(document.getElementById('l1'), 'Bağlantı kuruluyor…', 42);
+      await type(document.getElementById('l1'), t('Bağlantı kuruluyor…', 'Connecting…'), 42);
       await new Promise(r => setTimeout(r, 250));
-      await type(document.getElementById('l2'), 'Sultangazi için düşünen bir zeka uyanıyor.', 38);
+      await type(document.getElementById('l2'), t('Sultangazi için düşünen bir zeka uyanıyor.', 'An intelligence that thinks for Sultangazi is waking up.'), 38);
       setTimeout(finish, 700);
     })();
   }
 
   // Rotating "ask" phrases
-  const asks = ['Bu akşam nöbetçi eczane hangisi?', 'Emlak vergisi borcum ne kadar?', 'Parktaki bank kırılmış, bildirmek istiyorum.', 'Hafta sonu hangi etkinlikler var?', 'Su faturamı nasıl öderim?', 'Talebim ne durumda?'];
+  const asks = () => t(['Bu akşam nöbetçi eczane hangisi?', 'Emlak vergisi borcum ne kadar?', 'Parktaki bank kırılmış, bildirmek istiyorum.', 'Hafta sonu hangi etkinlikler var?', 'Su faturamı nasıl öderim?', 'Talebim ne durumda?'],
+    ['Which pharmacy is on duty tonight?', 'How much property tax do I owe?', 'I want to report a broken park bench.', 'What events are on this weekend?', 'How do I pay my water bill?', 'What is the status of my request?']);
   const ask = document.getElementById('ask');
   let ai = 0;
   const cycle = async () => {
-    const txt = asks[ai++ % asks.length];
+    const list = asks(), txt = list[ai++ % list.length];
     for (let i = 1; i <= txt.length; i++) { ask.textContent = txt.slice(0, i); await new Promise(r => setTimeout(r, 38)); }
     await new Promise(r => setTimeout(r, 2200));
     for (let i = txt.length; i >= 0; i--) { ask.textContent = txt.slice(0, i); await new Promise(r => setTimeout(r, 14)); }
     await new Promise(r => setTimeout(r, 300));
     cycle();
   };
-  if (reduce) ask.textContent = asks[0]; else cycle();
-
-  // Reveal on scroll
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
-  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-
-  // Chat demo bubbles appear one by one
-  const bubbles = [...document.querySelectorAll('#chatDemo .bubble')];
-  const cio = new IntersectionObserver(es => {
-    if (es.some(e => e.isIntersecting)) { bubbles.forEach((b, i) => setTimeout(() => b.classList.add('in'), reduce ? 0 : i * 900)); cio.disconnect(); }
-  }, { threshold: .4 });
-  cio.observe(document.getElementById('chatDemo'));
-
-  // Top bar background after scroll
-  const bar = document.getElementById('topbar');
-  addEventListener('scroll', () => bar.classList.toggle('solid', scrollY > 40), { passive: true });
+  if (reduce) { const first = () => ask.textContent = asks()[0]; first(); addEventListener('langchange', first); } else cycle();
 })();
 </script>
 

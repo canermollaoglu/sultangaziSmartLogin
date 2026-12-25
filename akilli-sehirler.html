@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#040a18">
+<link rel="icon" href="assets/sultangazi-belediyesi-amblem.png">
+<link rel="apple-touch-icon" href="assets/sultangazi-belediyesi-amblem.png">
+<title data-en="Smart Cities · Sultangazi Smart">Akıllı Şehirler · Sultangazi Smart</title>
+<meta name="description" data-en-content="A smart city solution that monitors traffic, environment, energy, waste and infrastructure data and turns it into decisions." content="Trafik, çevre, enerji, atık ve altyapı verilerini izleyen, kararlara dönüştüren akıllı şehir çözümü.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body class="page" data-scene="akilli-sehirler">
+<script src="assets/config.js"></script>
+<script src="assets/site.js"></script>
+
+<canvas id="scene" aria-hidden="true"></canvas>
+<div class="labels"><span data-en="Traffic">Trafik</span><span data-en="Environment">Çevre</span><span data-en="Energy">Enerji</span><span data-en="Waste">Atık</span><span data-en="Infrastructure">Altyapı</span></div>
+
+<main id="top">
+  <section class="page-hero">
+    <div class="wrap">
+      <div>
+        <h1 data-en="Technology that <em>understands</em> city data.">Şehrin verisini <em>anlayan</em> teknoloji.</h1>
+        <p class="lead" data-en="Data from sensors and devices comes together on one platform. City Intelligence monitors it, interprets it and brings it into management decisions.">Sensörlerden ve cihazlardan gelen veriler tek platformda buluşur. Şehir Zekası bu veriyi izler, yorumlar ve yönetimin kararlarına taşır.</p>
+        <div class="actions">
+          <a class="btn btn-cream" href="sohbet.html" data-en="Sign in with SultanŞehir">SultanŞehir ile Giriş Yap</a>
+          <a class="btn btn-line" href="iletisim.html" data-en="Contact us">Bize ulaşın</a>
+        </div>
+      </div>
+      <div class="stage" role="img" aria-label="Sensörlerden şehir zekasına veri akan üç boyutlu şehir" data-en-aria-label="A 3D city sending sensor data to the city intelligence"></div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <h2 class="title reveal" data-en="Every part of the city <em>at a glance.</em>">Şehrin her alanı <em>tek bakışta.</em></h2>
+      <div class="benefits">
+        <div class="benefit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16v-4l2-6h12l2 6v4zM4 12h16"/><circle cx="8" cy="17" r="2"/><circle cx="16" cy="17" r="2"/></svg><h3 data-en="Traffic">Trafik</h3><p data-en="Congestion and flow data are monitored to support transport planning.">Yoğunluk ve akış verileri izlenir, ulaşım planlaması desteklenir.</p></div>
+        <div class="benefit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19C5 9 11 4 20 4c0 10-5 15-13 15M5 21c1-5 4-9 8-11"/></svg><h3 data-en="Environment">Çevre</h3><p data-en="Environmental readings are tracked regularly so changes become visible.">Çevre ölçümleri düzenli takip edilir, değişimler görünür olur.</p></div>
+        <div class="benefit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 5 13h6l-1 9 9-12h-6z"/></svg><h3 data-en="Energy">Enerji</h3><p data-en="Consumption data is monitored to reveal opportunities for efficiency.">Tüketim verileri izlenir, verimlilik fırsatları ortaya çıkar.</p></div>
+        <div class="benefit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14"/></svg><h3 data-en="Waste">Atık</h3><p data-en="Collection is planned with data from the field.">Toplama süreçleri sahadan gelen veriyle planlanır.</p></div>
+        <div class="benefit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.500 6-11 6-11z"/></svg><h3 data-en="Infrastructure">Altyapı</h3><p data-en="Infrastructure data is monitored together, making maintenance needs easier to see.">Altyapı verileri bir arada izlenir, bakım ihtiyacı daha kolay görülür.</p></div>
+        <div class="benefit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9a15 15 0 0 1 20 0M5.500 13a10 10 0 0 1 13 0M9 16.500a5 5 0 0 1 6 0"/><circle cx="12" cy="20" r="1"/></svg><h3 data-en="IoT integration">IoT entegrasyonu</h3><p data-en="Data from different sensors and devices is combined on the same platform.">Farklı sensör ve cihazlardan gelen veriler aynı platformda birleşir.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <h2 class="title reveal" data-en="From data to decision">Veriden karara</h2>
+      <ol class="steps">
+        <li><h3 data-en="The city sends data">Şehirden veri gelir</h3><p data-en="Sensors and devices report conditions on the ground to the platform.">Sensörler ve cihazlar sahadaki durumu platforma aktarır.</p></li>
+        <li><h3 data-en="The intelligence interprets">Zeka yorumlar</h3><p data-en="Data is assessed together, and situations that need attention stand out.">Veriler birlikte değerlendirilir, dikkat gerektiren durumlar öne çıkar.</p></li>
+        <li><h3 data-en="The municipality acts">Belediye harekete geçer</h3><p data-en="With up-to-date information, management sends the right team to the right place.">Yönetim, güncel bilgiyle doğru ekibi doğru yere yönlendirir.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="block final">
+    <div class="wrap">
+      <h2 class="title reveal" data-en="Explore the other solutions">Diğer çözümleri keşfedin</h2>
+      <div class="actions reveal d1" style="margin-top:32px">
+        <a class="btn btn-line" href="vatandas.html"><span data-en="Citizens">Vatandaş</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-line" href="belediyecilik.html"><span data-en="Municipal Services">Belediyecilik</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>SS.init();</script>
+<script src="assets/scenes.js"></script>
+</body>
+</html>

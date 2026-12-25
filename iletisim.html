@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#040a18">
+<link rel="icon" href="assets/sultangazi-belediyesi-amblem.png">
+<link rel="apple-touch-icon" href="assets/sultangazi-belediyesi-amblem.png">
+<title data-en="Contact · Sultangazi Smart">İletişim · Sultangazi Smart</title>
+<meta name="description" data-en-content="Send us your questions, suggestions and feedback about Sultangazi Smart." content="Sultangazi Smart hakkında soru, öneri ve görüşlerinizi bize iletin.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body class="page">
+<script src="assets/config.js"></script>
+<script src="assets/site.js"></script>
+
+<main id="top">
+  <section class="page-hero contact">
+    <div class="wrap">
+      <div>
+        <h1 data-en="Get in <em>touch.</em>">Bize <em>ulaşın.</em></h1>
+        <p class="lead" data-en="Send us your questions, suggestions and feedback about Sultangazi Smart.">Sultangazi Smart hakkındaki soru, öneri ve görüşlerinizi bize yazın.</p>
+        <ul class="channels">
+          <li><a href="tel:4442332"><small data-en="Phone">Telefon</small>444 23 32</a></li>
+          <li><a href="https://www.sultangazi.bel.tr" target="_blank" rel="noopener"><small data-en="Municipality website">Belediye web sitesi</small>sultangazi.bel.tr</a></li>
+        </ul>
+      </div>
+      <div class="panel">
+        <!-- Gönderim adresi: assets/config.js > formEndpoint -->
+        <form class="form" id="contactForm" method="post" novalidate>
+          <div class="field full"><label for="name"><span data-en="Full name">Ad soyad</span></label><input id="name" name="name" autocomplete="name" maxlength="100" required aria-describedby="name-err"><span class="err" id="name-err"></span></div>
+          <div class="field "><label for="email"><span data-en="Email">E-posta</span></label><input id="email" name="email" type="email" autocomplete="email" maxlength="150" required aria-describedby="email-err"><span class="err" id="email-err"></span></div>
+          <div class="field "><label for="phone"><span data-en="Phone <i>(optional)</i>">Telefon <i>(isteğe bağlı)</i></span></label><input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="25" aria-describedby="phone-err"><span class="err" id="phone-err"></span></div>
+          <div class="field full"><label for="subject"><span data-en="Subject">Konu</span></label><select id="subject" name="subject" required aria-describedby="subject-err">
+            <option value="" data-en="Choose">Seçin</option>
+            <option value="genel" data-en="General enquiry">Genel bilgi</option>
+            <option value="vatandas" data-en="Citizens">Vatandaş</option>
+            <option value="belediyecilik" data-en="Municipal Services">Belediyecilik</option>
+            <option value="akilli-sehirler" data-en="Smart Cities">Akıllı Şehirler</option>
+            <option value="teknik" data-en="Technical support">Teknik destek</option>
+          </select><span class="err" id="subject-err"></span></div>
+          <div class="field full"><label for="message"><span data-en="Your message">Mesajınız</span></label><textarea id="message" name="message" maxlength="3000" required aria-describedby="message-err"></textarea><span class="err" id="message-err"></span></div>
+          <div class="field full"><label class="check"><input id="kvkk" name="kvkk" type="checkbox" required aria-describedby="kvkk-err"><span data-en="I have read the <a href='#kvkk' data-kvkk>Privacy Notice (KVKK)</a>."><a href="#kvkk" data-kvkk>KVKK Aydınlatma Metni</a>'ni okudum.</span></label><span class="err" id="kvkk-err"></span></div>
+          <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+          <div class="field full"><button class="btn btn-cream" type="submit" data-en="Send message">Mesajı gönderin</button></div>
+          <div class="form-status" role="status"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>SS.init();</script>
+</body>
+</html>
