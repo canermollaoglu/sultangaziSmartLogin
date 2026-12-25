@@ -527,7 +527,9 @@ function setPlaceholder() {
 const has = (t, ...w) => w.some(x => t.includes(x));
 function answer(raw) {
   const t = lower(raw);
-  if (/sg-\d{2}-\d{4,6}/i.test(raw) || has(t, 'sorgula', 'takip', 'talebim', 'durumu ne', 'ne durumda')) return statusAnswer(raw);
+  // "borç sorgula" talep sorgusu sayılmasın; "vergi talebimi sorgula" sayılsın
+  const debt = has(t, 'borç', 'borc', 'vergi', 'ödeme', 'odeme', 'emlak', 'çtv', 'ctv');
+  if (/sg-\d{2}-\d{4,6}/i.test(raw) || has(t, 'talebim') || (has(t, 'sorgula', 'takip', 'durumu ne', 'ne durumda') && (!debt || has(t, 'talep', 'taleb')))) return statusAnswer(raw);
   if (has(t, 'talep', 'şikayet', 'sikayet', 'öneri', 'istek', 'çukur', 'çöp', 'lamba', 'aydınlatma', 'kaldırım', 'arıza', 'gürültü')) return startFlow(raw);
   if (has(t, 'eczane', 'nöbetçi')) return {
     text: "Bugün Sultangazi'de sabaha kadar açık olan **3 nöbetçi eczane** var. Size en yakın olanları başa aldım.",
@@ -540,7 +542,7 @@ function answer(raw) {
     chips: ['Nöbetçi eczaneler', 'Etkinlikler'], say: "Sultangazi'de bugün hava parçalı bulutlu, en yüksek 9 derece. Akşam hafif yağmur bekleniyor."
   };
   if (has(t, 'ödeme kanal')) return { text: 'Borçlarınızı e-Belediye üzerinden kartla, anlaşmalı bankaların internet şubelerinden ya da belediye veznelerinden ödeyebilirsiniz.', chips: ['Borcum var mı?'] };
-  if (has(t, 'borç', 'borc', 'vergi', 'ödeme', 'odeme', 'emlak', 'çtv', 'ctv')) return {
+  if (debt) return {
     text: 'SultanŞehir hesabınıza bağlı kayıtlara baktım. **1 ödenmemiş kalem** görünüyor; diğerleri ödenmiş.',
     kind: 'debt', data: { rows: [['Emlak vergisi 2026 / 2. taksit', '₺1.240,00', 'ok'], ['Çevre temizlik vergisi 2026 / 2', '₺186,40', 'due']], total: '₺186,40' },
     chips: ['Ödeme kanalları', 'Belediye iletişim'], say: 'Bir ödenmemiş kaleminiz var: çevre temizlik vergisi, 186 lira 40 kuruş.'
