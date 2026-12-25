@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#040a18">
+<meta name="theme-color" content="#0c2254">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -23,7 +23,7 @@
 } }
 </script>
 </head>
-<body>
+<body class="home">
 <script src="assets/config.js"></script>
 <script src="assets/site.js"></script>
 
@@ -219,8 +219,15 @@ renderer.setPixelRatio(DPR);
 renderer.setSize(innerWidth, innerHeight);
 
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x040a18);
-scene.fog = new THREE.FogExp2(0x040a18, 0.055);
+scene.fog = new THREE.FogExp2(0x15367a, 0.05);
+// arka plan: alt sayfalarla aynı mavi geçiş, aydınlığı giriş madalyonunun arkasında
+{
+  const c = document.createElement('canvas'); c.width = 512; c.height = 320;
+  const g = c.getContext('2d'), x = innerWidth < 980 ? 256 : 394, y = innerWidth < 980 ? 130 : 160;
+  const base = g.createLinearGradient(0, 0, 0, 320); base.addColorStop(0, '#0c2254'); base.addColorStop(1, '#10295f'); g.fillStyle = base; g.fillRect(0, 0, 512, 320);
+  const r = g.createRadialGradient(x, y, 0, x, y, 320); r.addColorStop(0, 'rgba(58,118,226,.8)'); r.addColorStop(.4, 'rgba(38,86,186,.5)'); r.addColorStop(1, 'rgba(16,41,95,0)'); g.fillStyle = r; g.fillRect(0, 0, 512, 320);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; scene.background = t;
+}
 
 const camera = new THREE.PerspectiveCamera(45, innerWidth / innerHeight, 0.1, 100);
 camera.position.set(0, 0.6, 13);
@@ -292,7 +299,7 @@ const shellInner = new THREE.Points(fibSphere(mobile ? 900 : 1500, 0.9), coreMat
 core.add(shellOuter, shellInner);
 
 const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: GLOW, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: .9 }));
-glow.scale.setScalar(3.4); core.add(glow);
+glow.material.opacity = .5; glow.scale.setScalar(3.4); core.add(glow);
 const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: GLOW, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: .25, color: 0x3b82f6 }));
 halo.scale.setScalar(9); core.add(halo);
 
@@ -326,7 +333,7 @@ for (let i = 0; i < GRID; i++) for (let j = 0; j < GRID; j++) {
   buildings.push({ x, z, h, w: 0.32 + Math.random() * 0.1 });
 }
 const bGeo = new THREE.BoxGeometry(1, 1, 1); bGeo.translate(0, .5, 0);
-const bMat = new THREE.MeshStandardMaterial({ color: 0x0e2a5c, emissive: 0x06142e, roughness: .55, metalness: .35, transparent: true, opacity: 0 });
+const bMat = new THREE.MeshStandardMaterial({ color: 0x1b4288, emissive: 0x0a2250, roughness: .55, metalness: .35, transparent: true, opacity: 0 });
 const bMesh = new THREE.InstancedMesh(bGeo, bMat, buildings.length);
 const m4 = new THREE.Matrix4();
 buildings.forEach((b, k) => { m4.makeScale(b.w, b.h, b.w); m4.setPosition(b.x, 0, b.z); bMesh.setMatrixAt(k, m4); });
@@ -422,7 +429,7 @@ const rim = new THREE.DirectionalLight(0x88aaff, .6); rim.position.set(-4, 6, -3
 /* ---------- post ---------- */
 const composer = new EffectComposer(renderer);
 composer.addPass(new RenderPass(scene, camera));
-const bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), mobile ? .7 : .95, .65, .12);
+const bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), mobile ? .5 : .6, .6, .34);
 composer.addPass(bloom);
 composer.addPass(new OutputPass());
 
@@ -511,7 +518,7 @@ function frame() {
   shellInner.rotation.y = -t * .2; shellInner.rotation.z = t * .07;
   const breath = 1 + Math.sin(t * 1.3) * .04 + pulse * .25;
   glow.scale.setScalar(3.4 * breath * rv); halo.scale.setScalar(9 * breath * rv);
-  coreLight.intensity = (5 + pulse * 6) * rv;
+  coreLight.intensity = (3 + pulse * 5) * rv;
   rings.forEach((r, i) => {
     r.line.parent.rotation.y = t * r.speed * (i % 2 ? -1 : 1);
     const a = t * (r.speed * 2.2) + r.off;

@@ -426,6 +426,28 @@
   }
   @media (max-width:520px){.labels span{padding:6px 9px;font-size:11.5px}}
 
+  /* ana sayfa: alt sayfalarla aynı aydınlık zemin */
+  .home{background:#10295f}
+  .home #intro{background:#0a1c48}
+  .home .vignette{background:linear-gradient(90deg,rgba(10,28,70,.62) 0%,rgba(10,28,70,.3) 40%,transparent 60%)}
+  .home .block::before{background:linear-gradient(90deg,rgba(14,38,92,.84) 0%,rgba(14,38,92,.62) 55%,rgba(14,38,92,.42) 100%)}
+  .home #tanitim::before{-webkit-mask:linear-gradient(transparent,#000 180px);mask:linear-gradient(transparent,#000 180px)}
+  .home .final::before{background:radial-gradient(60% 60% at 50% 50%,rgba(14,38,92,.72),rgba(14,38,92,.3))}
+  .home .title,.home .big-mark{text-shadow:0 2px 24px rgba(8,22,58,.5)}
+  .home .title em,.home .kicker,.home .eyebrow{color:#8fc0ff}
+  .home .lead,.home .sub,.home .pillar li,.home .fact p{color:#d0ddf5}
+  .home .pillar .tag,.home .made,.home .whisper{color:#bccdec}
+  .home .pillar .num,.home .scroll-hint{color:#a9bfe6}
+  .home .whisper{background:rgba(12,32,78,.72);border-color:rgba(160,195,255,.3)}
+  .home .pillar{background:rgba(23,55,122,.88);border-color:rgba(160,195,255,.26)}
+  .home .fact{background:rgba(23,55,122,.88);border-color:rgba(160,195,255,.24)}
+  .home .fact .n{color:#ffb3b8;background:rgba(227,10,23,.24);border-color:rgba(255,122,130,.5)}
+  .home .btn-line{background:rgba(12,32,78,.55);box-shadow:inset 0 0 0 1px rgba(180,208,255,.5)}
+  .home .topbar.solid{background:rgba(9,25,64,.93)}
+  .home .video,.home .video-poster{background-color:#0b2150}
+  .home footer{background:#0b1f4c}
+  .home footer .wrap{color:#c3d2ee}
+
   /* ---------- iletişim ---------- */
   .contact .wrap{align-items:start}
   .channels{list-style:none;margin-top:38px;display:grid;gap:4px}
